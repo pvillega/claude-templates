@@ -46,15 +46,9 @@ Load when the question is about:
 
 ## Server-type taxonomy
 
-Codes are stable identifiers — use the exact code with hcloud / Terraform.
+Server-type codes churn every 12-18 months (e.g., cx22 deprecated Jan 2026). Run `hcloud server-type list -o json` for the current matrix.
 
-- **cx** (Intel x86, shared vCPU): cost-optimized. Current generation `cx22/cx32/cx42/cx52` was deprecated in Jan 2026; `cx23/cx33/cx43/cx53` is the live cost-optimized line.
-- **cpx** (AMD EPYC x86, shared vCPU): regular performance. `cpx11/cpx21/.../cpx51` deprecated; `cpx12/cpx22/.../cpx62` is the current generation.
-- **ccx** (dedicated x86 vCPU): guaranteed cycles, e.g. `ccx13`. For DBs, CPU-bound services.
-- **cax** (Arm Ampere, shared vCPU): `cax11/cax21/cax31/cax41`. Available since April 2023. **Arm-only — verify ARM image variant exists for your distro before recommending.**
-- **ax / ex / rx / sx / gpu** (Robot dedicated): bare metal lines, separate product. `ax101` is AMD; `rx` is Arm64; `gpu` is for AI workloads.
-
-`hcloud server-type list -o json` is canonical for the *current* matrix and per-location pricing — never hardcode prices, server-types churn (deprecations every ~12-18 months).
+Durable shape: Cloud has shared-vCPU x86 cost-optimized (cx-prefix), shared-vCPU AMD performance (cpx-prefix), dedicated-vCPU x86 (ccx-prefix), shared-vCPU Arm/Ampere (cax-prefix). Robot dedicated lines (ax / ex / rx / sx / gpu) are a separate product. **Arm-only servers — verify ARM image variant exists for your distro before recommending.**
 
 ## Locations and feature gaps
 
@@ -209,7 +203,7 @@ Drift gotchas:
 ## Guardrails
 
 Before recommending any non-trivial Hetzner change (server type, location, IP attachment, backup strategy):
-1. Quote the exact resource code (`cpx21`, `cax11`, `LB21`, location `fsn1`).
+1. Quote the exact resource code (server-type, LB plan, location) sourced from `hcloud ... list -o json`.
 2. Verify availability of that resource in the target location and image — `hcloud server-type list -o json` and `hcloud location list -o json`.
 3. State the IPv4 cost and whether `--without-ipv4` is appropriate.
 4. Cite the official Hetzner doc page or hcloud command for the recommendation.

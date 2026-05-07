@@ -19,15 +19,13 @@ description: >
 
 Concise operational pointers for deep post-training of open-weights LLMs.
 
-Assumes you already know what an LLM is, basic transformer training, and HuggingFace `Trainer`. This skill covers the **operational layer** — the parts models tend to gloss over: LoRA mechanics and merge pitfalls, the preference-optimization family (DPO/IPO/KTO/ORPO/SimPO/GRPO) and when each fits, chat-template silent killers, packing, contamination, the toolchain (TRL/PEFT/axolotl/unsloth/llama-factory/torchtune) — current as of late 2025/early 2026.
+Assumes you already know what an LLM is, basic transformer training, and HuggingFace `Trainer`. This skill covers the **operational layer** — the parts models tend to gloss over: LoRA mechanics and merge pitfalls, chat-template silent killers, packing, contamination, the toolchain (TRL/PEFT/axolotl/unsloth/llama-factory/torchtune).
 
 ## When to use
 
 Load when the question is about:
 - Fine-tuning open-weights model (Llama, Qwen, Mistral, Gemma, DeepSeek)
 - Picking among LoRA / QLoRA / full FT given a VRAM budget
-- Choosing among DPO / IPO / KTO / ORPO / SimPO / GRPO for preference / reasoning post-training
-- Reproducing R1-style reasoning training with verifiable rewards
 - Configuring `SFTTrainer` / `DPOTrainer` / `GRPOTrainer` in TRL
 - Setting `r`, `lora_alpha`, `target_modules`, `lora_dropout` for a new adapter
 - Debugging "trained but won't follow chat format" (template mismatch)
@@ -36,7 +34,6 @@ Load when the question is about:
 - Suspect benchmark contamination on MMLU / GSM8K / HumanEval
 - Designing eval beyond MMLU (Arena-Hard, AlpacaEval-LC)
 - Picking an LR schedule (cosine vs WSD) and base LR magnitude
-- Computing effective batch size for DPO / GRPO stability
 - Choosing axolotl vs unsloth vs llama-factory vs torchtune
 - Merging LoRA adapter back into a quantized base model
 
@@ -70,25 +67,9 @@ BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
 
 **Footgun**: at long context, **activation memory dominates** — quantizing weights does nothing for it. Use gradient checkpointing (`use_reentrant=False`), FlashAttention 2/3, and sequence packing instead. bitsandbytes ≥ 0.43 supports FSDP + 4-bit; older versions force DDP only. **Compute dtype must match the optimizer expectation** — mixing fp16 compute with `paged_adamw_32bit` yields silent NaNs on Llama 3 (use bf16 throughout).
 
-## DPO and the preference family
+## Preference-tuning method choice
 
-DPO loss: `-log σ(β · (log π(y_w|x)/π_ref(y_w|x) − log π(y_l|x)/π_ref(y_l|x)))`. **`β` (TRL default 0.1)** is the implicit KL coefficient; larger β → stays closer to ref, smaller β → more aggressive. Practical range 0.05–0.5; try 0.01 if reward/margin is flat (often combined with bumping LR to 5e-7).
-
-DPO needs `ref_model` resident — second forward pass per step, ~doubles VRAM. With LoRA, TRL skips `ref_model` and uses the base (zero-adapter) as implicit ref.
-
-- **IPO** (Azar et al.): replaces log-sigmoid with squared-error penalty so it can't collapse on near-deterministic preferences; converge without early stopping. Same `β` slot interpreted as `τ` regularizer.
-- **KTO** (Ethayarajh, prospect theory): pointwise — needs only `desirable / undesirable` labels, not pairs. Gold for sparse / one-sided feedback (thumbs up/down logs). Asymmetric loss: penalty for bad > reward for good.
-- **ORPO** (Hong, 2024): single-stage SFT + odds-ratio preference penalty in one objective, **no reference model**. One model in memory (vs DPO's 2, PPO's 4). `λ` ≈ 0.1–1.0. Best for from-base alignment without an SFT phase.
-- **SimPO** (Princeton, NeurIPS 2024): length-normalized average log-prob as implicit reward, **no reference model**, plus margin term `γ`. Often beats DPO on AlpacaEval2. Sensitive to `β` (2.0–2.5) and `γ` (0.5–1.5).
-- **GRPO** (DeepSeekMath, used for R1, Qwen 2.5/3 reasoning): for each prompt sample `G` answers (typical `num_generations=8`), compute group-normalized advantage `A_i = (r_i − mean(r))/std(r)`. **Drops the value head entirely.** Memory: 3 models (policy, ref, reward — and reward is often a verifier script, so effectively 2 nets). **DAPO** (early 2025) drops the KL term for verifiable-reward reasoning.
-
-**Selection**: DPO = solid baseline with curated pairs; IPO = noisy/deterministic prefs; KTO = pointwise logs; ORPO = skip SFT, save memory; SimPO = squeeze AlpacaEval2 cheaply; GRPO = math/code/reasoning with rule-based rewards.
-
-## PPO and why GRPO won
-
-Classic RLHF: SFT → reward model (Bradley-Terry on preference pairs, frozen scalar head on SFT base) → PPO with clipped surrogate `min(r·A, clip(r, 1−ε, 1+ε)·A)` plus per-token KL against ref. **Four models resident**: policy, ref, reward, critic (value head). `init_kl_coef=0.2`, adaptive. Notoriously unstable — reward hacking, mode collapse, length explosion.
-
-GRPO removed the critic by using group statistics for the baseline: ~40–50% memory cut, frees GPU for larger policies (how DeepSeek RL'd a 671B MoE). For tasks with verifiable answers (math, code, format), **GRPO + rule-based reward is now the default**.
+Preference-tuning method choice (DPO/IPO/KTO/ORPO/SimPO/GRPO) is fast-moving — consult current papers; the LoRA mechanics and chat-template content below applies regardless of objective.
 
 ## Chat templates — the silent killer
 
@@ -123,17 +104,14 @@ For new evals: **GPQA-Diamond, AIME, LiveCodeBench (rotating), SWE-bench Verifie
 4. **EWC / L2-SP** — penalize drift
 5. For RL specifically, **KL to ref** is the regularizer
 
-**LR magnitudes** (community defaults, late 2025):
+**LR magnitudes** for SFT (community defaults):
 - LoRA / QLoRA SFT: 1e-4 to 5e-4 (try 2e-4)
 - Full FT SFT: 5e-6 to 5e-5 (try 2e-5; bf16 Adam)
-- DPO LoRA: 5e-7 to 5e-6
-- DPO full: 5e-7
-- ORPO: 5e-6 to 8e-6
-- GRPO: 1e-6 to 5e-6
+- Preference-tuning LRs: see current papers — these track method choice closely.
 
-**Schedules**: cosine with 3–10% warmup is the safe default. Linear is fine for short FT. **WSD** (warmup-stable-decay) — constant LR + late decay — is now competitive; better when total step count isn't fixed up front. **Decay-to-zero (D2Z)** can save up to 60% pretraining compute vs cosine-10×. Constant works for DPO (small step counts).
+**Schedules**: cosine with 3–10% warmup is the safe default. Linear is fine for short FT. **WSD** (warmup-stable-decay) — constant LR + late decay — is now competitive; better when total step count isn't fixed up front. **Decay-to-zero (D2Z)** can save up to 60% pretraining compute vs cosine-10×.
 
-**Effective batch size** = `per_device_train_batch_size × gradient_accumulation_steps × DP world`. DPO/PPO/GRPO are batch-size sensitive — under-batched DPO (effective < 32) collapses to noise. Target effective BS 64–128 for DPO, 128–512 for PPO/GRPO. With grad accum, ref-model forwards still happen per micro-batch — VRAM cost stays.
+**Effective batch size** = `per_device_train_batch_size × gradient_accumulation_steps × DP world`. Preference-tuning is batch-size sensitive — under-batched runs collapse to noise. With grad accum and a `ref_model`, ref-model forwards still happen per micro-batch — VRAM cost stays.
 
 **LLM-judge bias**: AlpacaEval favors longer outputs — use **AlpacaEval-LC** (length-controlled) or **Arena-Hard** which stratifies. Position bias (first answer wins ~3–5%), self-enhancement (judge prefers own family), verbosity, formatting (markdown vs plain). Mitigations: pairwise with order-swap, hidden-CoT judge, multi-judge ensembles, length normalization in the prompt. Reward-model overfit shows as reward hacking; hold out fresh preference set, watch judge agreement drop.
 
@@ -149,23 +127,11 @@ For new evals: **GPQA-Diamond, AIME, LiveCodeBench (rotating), SWE-bench Verifie
 
 Sequencing: prototype on unsloth single-GPU → scale on axolotl multi-GPU/multi-node → rebuild in torchtune for surgical PyTorch control.
 
-## Recent changes (2025–2026)
-
-- **GRPO replaced PPO** as the default RL post-training algorithm; **DAPO** drops KL entirely for verifiable rewards. Anchored by DeepSeek R1 and Qwen 2.5/3 reasoning lines.
-- **ORPO and SimPO** reached production adoption — single-model, single-stage alignment is the new norm for resource-constrained shops.
-- TRL `GRPOTrainer` shipped with multi-reward, async reward functions, vLLM-backed sampling.
-- Unsloth fused-kernel + uncontaminated packing landed mid-2025 (~3× throughput).
-- Axolotl v0.8 added QAT, sequence parallelism, full reward modeling.
-- **HF Open LLM Leaderboard v2** retired contaminated benchmarks.
-- WSD recognized as competitive with cosine; D2Z saves significant compute.
-
 ## Authoritative references
 
-- [TRL DPOTrainer](https://huggingface.co/docs/trl/main/en/dpo_trainer), [GRPOTrainer](https://huggingface.co/docs/trl/grpo_trainer), [SFTTrainer](https://huggingface.co/docs/trl/sft_trainer)
+- [TRL SFTTrainer](https://huggingface.co/docs/trl/sft_trainer)
 - [PEFT LoRA conceptual guide](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)
 - [HF 4-bit / QLoRA](https://huggingface.co/blog/4bit-transformers-bitsandbytes)
-- [DeepSeekMath (GRPO origin)](https://arxiv.org/abs/2402.03300)
-- [SimPO paper](https://arxiv.org/pdf/2405.14734)
 - [HF chat templating docs](https://huggingface.co/docs/transformers/main/en/chat_templating)
 - [Packing + FlashAttention](https://arxiv.org/abs/2407.09105)
 - [Unsloth 3× faster + packing](https://docs.unsloth.ai/new/3x-faster-training-packing)
@@ -173,10 +139,10 @@ Sequencing: prototype on unsloth single-GPU → scale on axolotl multi-GPU/multi
 
 ## Guardrails
 
-Before recommending a non-trivial fine-tuning change (LoRA rank, β, schedule, packing strategy, RL algorithm):
+Before recommending a non-trivial fine-tuning change (LoRA rank, schedule, packing strategy):
 1. Quote the parameter and its current default in the relevant trainer
 2. Cite the TRL / PEFT / paper section supporting the claim
-3. Make the recommendation conditional on observed evidence (eval delta, KL trajectory, judge agreement) — never blanket-tune
+3. Make the recommendation conditional on observed evidence (eval delta, judge agreement) — never blanket-tune
 4. Verify the toolchain version. Many defaults shifted (TRL `completion_only_loss`, Axolotl QAT in v0.8, unsloth uncontaminated packing mid-2025)
 
 **Tuning without measurement is worse than defaults.**

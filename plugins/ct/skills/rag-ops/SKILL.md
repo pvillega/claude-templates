@@ -49,35 +49,25 @@ Load when the question is about:
 - **Anthropic Contextual Retrieval**: prepend a 50–100 token Claude-Haiku-generated chunk-context blurb before embedding and BM25 indexing. Prompt-cached cost ≈ $1.02 per 1M document tokens. **Reported failure-rate reductions (top-20)**: 35% with contextual embeddings alone (5.7% → 3.7%), 49% combined with contextual BM25 (→ 2.9%), 67% adding a reranker (→ 1.9%).
 - Optimal chunk size is bounded by the model's effective context: BGE-M3 / Jina v3 (8192), E5-Mistral (32k but degrades), text-embedding-3-large (8191). Set chunks ≤ 50% of effective ctx so query + chunk fits at rerank time.
 
-## Embedding models 2026 — selection
+## Embedding model selection — durable axes
 
-**Closed**:
-- `voyage-3-large` / `voyage-4` — highest retrieval quality on private benchmarks; MoE in v4 cuts serving cost ~40%; query/doc-asymmetric models share vector space.
-- `cohere-embed-v4` — multimodal, multilingual, Matryoshka, 256–1536 dims.
-- `text-embedding-3-large` (3072 dim, Matryoshka) — solid cost/quality default; truncated 256-dim still beats `ada-002` 1536.
+The current MTEB leaderboard rankings rotate every few months — re-check before committing. Choose along durable axes, not the leaderboard's top row:
 
-**Open / self-host**:
-- **BGE-M3** — multi-functional: dense + sparse-lexical + ColBERT-style multi-vector, 8192 ctx, MTEB ~63.
-- **E5-Mistral-7B-Instruct** — strong but 7B-heavy.
-- **nv-embed-v2** — MTEB 72.31 overall, retrieval 62.65.
-- **Llama-Embed-Nemotron-8B** — tops multilingual MTEB.
-- **nomic-embed-text-v1.5** (Matryoshka, 768 dim).
-- **GritLM** — unifies generation + embedding, useful when one model serves both.
-- **Jina v3** (570M) — outperforms E5-Mistral-7B on multilingual at ~12× less compute; v4 adds vision.
-
-**Matryoshka**: store full dim, query at any nested dim (256, 512, 1024). Enables tiered search: short-vector ANN candidate gen → full-vector rerank. Renormalize after truncation if cosine.
+- **Context length** vs your post-chunking length budget (512 / 8192 / 32k typical).
+- **Dense-only vs hybrid output** (e.g., BGE-M3 emits dense + sparse + multi-vector in one forward pass — single-model hybrid).
+- **Matryoshka** support — store the full-dim vector, query at any nested dim (256 / 512 / 1024). Enables tiered search: short-vector ANN candidate gen → full-vector rerank. Renormalize after truncation if cosine.
+- **Asymmetric query/doc** vs symmetric — shared vector space matters for retrieval-as-search vs symmetric-similarity tasks.
+- **Multilingual / multimodal** coverage if non-English or vision-document-heavy.
+- **Self-host vs hosted** — cost model flips with QPS; hosted dominates at low QPS, self-host at high QPS once a GPU is paid for.
 
 ## Reranking economics
 
 - **Bi-encoder** (your retriever): ~5–20 ms/query, no per-doc inference at query time.
 - **Cross-encoder reranker**: scores `[query, doc]` jointly. Latency scales with `top_k_to_rerank × seq_len`. Typical 2-stage: retrieve top 50–100, rerank to top 10.
 
-**2025 benchmark numbers** (illustrative):
-- `bge-reranker-v2-m3` ~145 ms p95 / 0.715 nDCG@10 / $0.35 per 1k queries
-- `cohere-rerank-3.5` ~210 ms p95 / 0.735 nDCG@10 / $2.40 per 1k
-- `jina-reranker-v3` (Qwen3-0.6B base) — 81.33% Hit@1 at ~188 ms, BEIR 61.94 nDCG@10 — 10× smaller than listwise generative rerankers.
+Reranker model choice (BGE / Cohere / Jina / Voyage families) and their per-query pricing turn over every few months — re-check current model cards. Budget on the latency math (per-query ms × QPS × replicas) rather than headline nDCG deltas.
 
-**ColBERTv2 / Jina-ColBERT-v2** (late interaction): MaxSim per query token over doc tokens. PLAID-style residual-compression cuts storage 6–10×; Jina-ColBERT-v2 50% lower storage vs v1, 89 langs, 8192 ctx. Sweet spot when you need reranker-quality at retriever-time latency on huge corpora.
+**ColBERTv2 / Jina-ColBERT-v2** (late interaction): MaxSim per query token over doc tokens. PLAID-style residual-compression cuts storage 6–10×. Sweet spot when you need reranker-quality at retriever-time latency on huge corpora.
 
 ## Hybrid retrieval
 
@@ -117,15 +107,15 @@ Typical fused weighting: 0.6 dense / 0.4 sparse. Fuse top 50 from each; rerank t
 
 - **Embedding-drift sources**: tokenizer change, model version bump, normalization toggle, preprocessing edit, re-embedding only a subset. **Rule**: one index = exactly one (`model_version`, `pipeline_hash`, `normalization`) tuple. Pin via `pipeline_id` field on every vector.
 - **Hot/cold split**: hot index — recent N days, frequent incremental upserts; cold index — bulk-rebuilt off-peak (3 AM weekends), promoted atomically. Pinecone, Weaviate, Qdrant support zero-downtime alias swap.
-- **Re-embed cost**: text-embedding-3-large ~$0.13 / 1M tokens — re-embedding 1B tokens = $130; budget when changing models. Voyage and Cohere quote similar; OSS local re-embed dominated by GPU-hours.
+- **Re-embed cost**: per-token embedding API pricing changes — multiply current rate by token count when budgeting a model swap. OSS local re-embed cost is dominated by GPU-hours, not per-token rates.
 - **Incremental indexing**: emit `{doc_id, content_hash, last_modified}` events; only re-embed when `content_hash` changes. Tombstone deletes; never partially update a chunked doc — re-chunk the whole document.
 
 ## Long context vs RAG
 
 - **Long-context wins**: small corpora (≤ 200 pages), unique single-document tasks, multi-hop reasoning where chunking would sever dependencies, exploratory analysis.
 - **RAG wins**: large corpora (>1M tokens), low-latency / high-QPS, cost-sensitive, requires citation per answer, frequently updated content.
-- **"Lost in the middle" / context rot**: accuracy degrades for content placed mid-context. Claude reports ~90% retrieval at 1M tokens (≈ 10% miss). Gemini 1.5 Pro: 99.7% on synthetic NIAH, ~60% on realistic multi-fact recall.
-- **Cost ratio reported**: 1M-token request ~30–60× slower and ~1250× cost per query vs RAG at equivalent retrieval quality. **Hybrid routing** (cheap-RAG-first, escalate-to-long-context) is the 2026 dominant pattern.
+- **"Lost in the middle" / context rot**: accuracy degrades for content placed mid-context. Frontier long-context models do well on synthetic NIAH but lose meaningfully on realistic multi-fact recall. Re-check current numbers against your task — published headline scores rarely match production retrieval quality.
+- **Cost / latency**: a full 1M-token request is orders-of-magnitude slower and more expensive per query than RAG at equivalent retrieval quality. **Hybrid routing** (cheap-RAG-first, escalate-to-long-context) is the dominant pattern.
 
 ## Multimodal RAG
 
@@ -149,15 +139,6 @@ Typical fused weighting: 0.6 dense / 0.4 sparse. Fuse top 50 from each; rerank t
 - **Drift monitoring**: track P50 retrieval-score distribution per day; alert on >2σ shift. Track answer-length distribution and faithfulness on a held-out probe set.
 - **Self-RAG / CRAG in prod**: lightweight retrieval-quality classifier; on "ambiguous" → fall back to web / broader index; on "irrelevant" → skip retrieval.
 
-## Recent changes (2024–2026)
-
-- **Anthropic Contextual Retrieval** (Sept 2024) and **Citations API** (Jan 2025) — chunk augmentation + grounded sentence-level citations.
-- **Late Chunking** (Jina, late 2024 → v3 paper Jul 2025) shipped as runtime option in `jina-embeddings-v3`.
-- **ColPali / ColQwen2 / ColSmol** (ICLR 2025) — vision-late-interaction supplanting OCR-based document RAG.
-- **Long-context shift**: Claude and Gemini 1M-token windows reframe RAG as a cost/latency/freshness optimization, not a context-size workaround. **"Context rot"** replaces "lost in the middle" as the dominant framing.
-- **2026 reranker landscape**: Jina v3 sub-200 ms with listwise-quality results; BGE v2-m3 cheap default; Cohere 3.5 / Voyage 2.5 quality leaders.
-- **BGE-M3** single-model hybrid (dense + sparse + multi-vector) reduces three-pipeline complexity to one forward pass.
-
 ## Authoritative references
 
 - [Anthropic Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
@@ -176,6 +157,6 @@ Before recommending a non-trivial RAG-pipeline change (chunking strategy, embed-
 1. Quote the parameter / approach and any default
 2. Cite the originating paper / blog / docs
 3. Make the recommendation conditional on observed evidence (NDCG@k, MRR, faithfulness on a golden set, latency P99) — never blanket-tune
-4. Verify model versions and pipeline IDs. Many features gate on releases (Citations API Jan 2025, Jina v3 native late chunking, ColPali ICLR 2025)
+4. Verify model versions and pipeline IDs — many features are release-gated and rotate fast.
 
 **Tuning without measurement is worse than defaults.**
