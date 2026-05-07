@@ -1,21 +1,15 @@
 ---
 name: terraform-opentofu
 description: >
-  Deep Terraform / OpenTofu operational intuition — state-file mechanics and locking,
-  refactoring blocks (import / moved / removed) without recreate, lifecycle gotchas,
-  count-vs-for_each migration, backend migration, and the post-1.5.5 fork divergence
-  between Terraform (BSL) and OpenTofu (MPL2, Linux Foundation).
-  Load ONLY when the task is about state surgery, refactoring blocks, lifecycle
-  interactions, backend migration, count↔for_each migration, provider lockfile
-  management, or choosing between TF and OpenTofu features. Do NOT load for ordinary
-  resource authoring, basic HCL syntax, "what is Terraform", or first-time provider
-  setup — those don't need this skill.
-  Triggers on: "terraform state mv", "terraform import", "import block",
-  "moved block", "removed block", "count to for_each", "lifecycle prevent_destroy",
-  "create_before_destroy", "ignore_changes", "replace_triggered_by", "state lock",
-  "force-unlock", "backend migration", "init -migrate-state", "terraform.lock.hcl",
-  "terraform_remote_state", "state encryption", "OpenTofu vs Terraform",
-  "BSL license", "tofu fork", "drift detection", "terragrunt run-all".
+  Deep Terraform/OpenTofu operational intuition — state-file mechanics
+  and locking, refactoring blocks (import/moved/removed), lifecycle
+  gotchas, count-vs-for_each migration, backend migration, post-1.5.5
+  fork divergence. Load for state surgery, refactoring blocks, lifecycle
+  interactions, backend migration, or TF vs OpenTofu choices. Skip for
+  ordinary resource authoring, basic HCL, "what is Terraform", or
+  first-time provider setup. Triggers on: "terraform state mv", "import
+  block", "moved block", "removed block", "create_before_destroy", "force-unlock", "init
+  -migrate-state", "OpenTofu vs Terraform", "tofu fork".
 ---
 
 # Terraform / OpenTofu Operational Guide

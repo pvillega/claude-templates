@@ -1,19 +1,13 @@
 ---
 name: c-language
 description: >
-  Deep C operational intuition — undefined behavior landmines, sanitizer workflows
-  (ASan/UBSan/TSan/MSan), Valgrind tooling, hardening flag stacks, strict aliasing,
-  alignment, atomics and memory ordering, static analysis, and ABI quirks.
-  Load ONLY when the task is about UB diagnosis, sanitizer setup, hardened build
-  flags, data-race investigation, alignment/atomics correctness, fuzzing harnesses,
-  or porting/ABI debugging. Do NOT load for ordinary C coding, simple stdio, basic
-  malloc/free, or syntax help — those don't need this skill.
-  Triggers on: "undefined behavior", "strict aliasing", "signed overflow",
-  "AddressSanitizer", "UBSan", "ThreadSanitizer", "MemorySanitizer", "Valgrind",
-  "data race", "use-after-free", "memory corruption", "alignment fault",
-  "type punning", "_FORTIFY_SOURCE", "stack canary", "hardening flags",
-  "memory_order", "atomic", "restrict keyword", "libFuzzer", "AFL++",
-  "clang-tidy", "scan-build", "ABI", "calling convention".
+  Deep C operational intuition — undefined behavior, sanitizers
+  (ASan/UBSan/TSan/MSan), hardening flags, atomics/memory ordering, fuzzing,
+  ABI quirks. Load when diagnosing UB, configuring sanitizers or hardened
+  builds, investigating data races, or debugging alignment/atomics. Skip for
+  ordinary C coding, malloc/free, or syntax help. Triggers on: "undefined
+  behavior", "strict aliasing", "AddressSanitizer", "UBSan", "Valgrind",
+  "use-after-free", "_FORTIFY_SOURCE", "memory_order", "libFuzzer", "ABI".
 ---
 
 # C Language Operational Guide

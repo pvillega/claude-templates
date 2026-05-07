@@ -1,20 +1,16 @@
 ---
 name: secrets-management
 description: >
-  Operational tradeoffs across secret-management approaches — sops + age, cloud KMS,
-  HashiCorp Vault, Sealed Secrets, External Secrets Operator, k8s native Secrets,
-  SaaS managers. Covers rotation patterns, threat boundaries, leak-detection tooling,
-  and the workflow specifics LLMs gloss over (sops .sops.yaml rules, Vault auth methods,
-  ESO ExternalSecret CR, kubeseal scopes, KMS provider config).
-  Load ONLY when the task is about choosing between approaches, designing rotation,
-  configuring sops/Vault/ESO/Sealed Secrets, k8s etcd encryption, or diagnosing
-  leak / propagation / boot-strap problems. Do NOT load for ordinary "store this
-  password" or trivial `kubectl create secret` questions — those don't need this skill.
-  Triggers on: "sops", "age encryption", "vault auth", "AppRole", "sealed secrets",
-  "external secrets operator", "ExternalSecret", "kubeseal", "KMS provider", "etcd
-  encryption at rest", "secret rotation", "dynamic credentials", "secret leak",
-  "gitleaks", "trufflehog", ".sops.yaml", "secret store CR", "response wrapping",
-  "auto-unseal", "sealed-secrets backup".
+  Deep secret-management operational intuition — tradeoffs across
+  sops+age, KMS, Vault, Sealed Secrets, External Secrets Operator, k8s
+  Secrets; rotation, threat boundaries, leak detection, workflow
+  specifics. Load when choosing approaches, designing rotation,
+  configuring sops/Vault/ESO/Sealed Secrets, etcd encryption, or
+  diagnosing leak/propagation/bootstrap problems. Skip for "store this
+  password" or trivial `kubectl create secret`. Triggers on: "sops",
+  "age encryption", "AppRole", "sealed secrets", "ExternalSecret",
+  "kubeseal", "etcd encryption at rest", "dynamic credentials",
+  "gitleaks", "auto-unseal".
 ---
 
 # Secrets Management Operational Guide

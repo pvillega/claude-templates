@@ -1,19 +1,14 @@
 ---
 name: sqlite-wal
 description: >
-  Deep SQLite operational intuition — WAL mode mechanics, checkpointing, locking,
-  fsync/durability semantics, multi-process gotchas, FTS5/JSON1 internals,
-  pragma tuning, and replication patterns (Litestream/LiteFS/rqlite).
-  Load ONLY when the task is about WAL behavior, checkpoint tuning, SQLITE_BUSY
-  diagnosis, multi-writer/multi-process concurrency, network-FS corruption risk,
-  pragma-level performance tuning, FTS5 index design, or backup/replication
-  strategy. Do NOT load for ordinary SQL writing, schema-first design, or basic
-  indexing — those don't need this skill.
-  Triggers on: "WAL mode", "wal_checkpoint", "checkpoint starvation", "-wal file growing",
-  "SQLITE_BUSY", "SQLITE_BUSY_SNAPSHOT", "busy_timeout", "BEGIN IMMEDIATE",
-  "synchronous=NORMAL", "PRAGMA tuning", "sqlite mmap", "sqlite over NFS",
-  "sqlite corruption", "FTS5 tokenizer", "Litestream", "LiteFS", "VACUUM INTO",
-  "STRICT tables", "WITHOUT ROWID", "single writer".
+  Deep SQLite operational intuition — WAL mechanics, checkpointing, fsync
+  semantics, multi-process locking, FTS5 internals, replication
+  (Litestream/LiteFS/rqlite). Load when diagnosing WAL, SQLITE_BUSY,
+  multi-writer concurrency, network-FS corruption, pragma tuning, or
+  backup/replication. Skip for ordinary SQL, schema design, or basic indexing.
+  Triggers on: "WAL mode", "wal_checkpoint", "SQLITE_BUSY", "busy_timeout",
+  "BEGIN IMMEDIATE", "sqlite over NFS", "FTS5 tokenizer", "Litestream",
+  "LiteFS".
 ---
 
 # SQLite Operational Guide

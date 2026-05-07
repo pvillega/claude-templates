@@ -1,24 +1,16 @@
 ---
 name: systemd
 description: >
-  Deep systemd / Linux init operational intuition — unit dependency semantics,
-  service Type= internals, restart-throttle math, cgroup v2 resource control,
-  hardening directive interactions, socket/timer activation, journald filtering,
-  failure-mode triage (stuck-in-activating, restart loops, dependency cycles).
-  Load ONLY when the task is about authoring or debugging systemd unit files,
-  service-startup failure diagnosis, restart-loop triage, cgroup v2 limits,
-  hardening sandbox tuning, socket/timer activation, or journalctl forensics.
-  Do NOT load for ordinary `systemctl start|stop|status` usage, simple
-  ExecStart edits, or basic boot questions — those don't need this skill.
-  Triggers on: "stuck in activating", "restart loop", "start-limit hit",
-  "Type=notify", "Type=forking", "PIDFile", "sd_notify", "BindsTo vs Requires",
-  "PartOf", "DefaultDependencies", "ordering cycle", "MemoryMax",
-  "MemoryHigh throttle", "CPUQuota", "CPUWeight", "ProtectSystem strict",
-  "NoNewPrivileges", "SystemCallFilter", "socket activation",
-  "Accept=yes template", "OnCalendar Persistent", "drop-in override",
-  "systemctl edit", "systemd-analyze security", "systemd-analyze verify",
-  "journalctl filter", "loginctl enable-linger", "user unit no XDG_RUNTIME_DIR",
-  "cgroup v2 accounting".
+  Deep systemd operational intuition — unit dependency semantics,
+  Type= internals, restart-throttle math, cgroup v2 control, hardening
+  directives, socket/timer activation, journald forensics. Load when
+  authoring/debugging unit files, diagnosing startup failures, restart
+  loops, cgroup limits, or sandbox tuning. Skip for plain `systemctl
+  start|stop|status`, simple ExecStart edits, or basic boot questions.
+  Triggers on: "stuck in activating", "Type=notify", "sd_notify",
+  "ordering cycle", "MemoryMax", "ProtectSystem strict",
+  "SystemCallFilter", "socket activation", "drop-in override",
+  "loginctl enable-linger".
 ---
 
 # systemd Operational Guide

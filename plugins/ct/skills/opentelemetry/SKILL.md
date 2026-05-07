@@ -2,27 +2,16 @@
 name: opentelemetry
 description: >
   Deep OpenTelemetry operational intuition — propagator selection in mixed
-  environments, head- vs tail-based sampling decision points, semantic-convention
-  stability, collector pipeline ordering and deployment topology, OTLP transport
-  pitfalls, instrumentation-library compatibility, span/metric cardinality cost
-  control, and resource auto-detection.
-  Load ONLY when the task is about deep OTel SDK/collector tuning, propagator
-  mixing, sampling design, semantic-convention migration, collector pipeline
-  ordering, OTLP protocol/port mismatches, or instrumentation-library upgrade
-  pain. Do NOT load for "what is a span", "explain observability", first-time
-  Grafana/Tempo/Jaeger setup, or generic dashboard authoring — those don't need
-  this skill. Pairs with the `grafana` skill on the consumer side.
-  Triggers on: "OTEL_PROPAGATORS", "tracecontext baggage", "b3multi propagator",
-  "tail sampling", "head sampling", "ParentBased", "TraceIdRatioBased",
-  "load-balancing exporter", "tail_sampling processor", "OTLP 4317", "OTLP 4318",
-  "memory_limiter processor", "batch processor order", "k8sattributes processor",
-  "service.name unknown_service", "OTEL_SEMCONV_STABILITY_OPT_IN",
-  "http.method http.request.method migration", "OTEL_RESOURCE_ATTRIBUTES",
-  "exemplars otel", "exponential histogram", "Views API cardinality",
-  "javaagent instrumentation", "opentelemetry-bootstrap",
-  "auto-instrumentation duplicate spans", "OTEL collector pipeline",
-  "agent vs gateway collector", "baggage PII", "logs bridge MDC trace_id",
-  "go ebpf instrumentation".
+  fleets, head- vs tail-based sampling, semantic-convention stability, collector
+  pipeline ordering, OTLP pitfalls, cardinality cost control.
+  Load when tuning OTel SDK/collector, propagator mixing, sampling design,
+  semantic-convention migration, or OTLP port mismatches. Skip for "what is a
+  span" or first-time Grafana/Tempo/Jaeger setup. Pairs with `grafana`.
+  Triggers on: "OTEL_PROPAGATORS", "b3multi propagator", "tail sampling",
+  "ParentBased", "load-balancing exporter", "tail_sampling processor",
+  "OTLP 4317", "memory_limiter processor", "k8sattributes processor",
+  "OTEL_SEMCONV_STABILITY_OPT_IN", "exponential histogram",
+  "Views API cardinality", "agent vs gateway collector".
 ---
 
 # OpenTelemetry Operational Guide

@@ -1,27 +1,16 @@
 ---
 name: dl-training
 description: >
-  Deep DL-training operational intuition — initialization (Xavier/He, residual scaling,
-  Fixup), optimizer choice (SGD+momentum / AdamW / Lion / Sophia / Muon / Schedule-Free),
-  weight-decay correctness (decoupled vs L2, exclusion list), LR schedules
-  (cosine vs WSD vs OneCycle vs Schedule-Free, warmup math), LR-batch scaling and μP,
-  gradient clipping with AMP, mixed precision (FP16 GradScaler vs bfloat16 vs TF32 vs FP8),
-  normalization (BN/LN/GN/RMSNorm; PreLN/PostLN/Peri-LN), gradient/NaN forensics,
-  augmentation correctness (Mixup/CutMix label math), label smoothing, SWA/EMA,
-  DropPath, memory-efficient training, loss-spike skip-and-rewind.
-  Load ONLY when the task is about training-time fundamentals — picking optimizer/
-  schedule, weight-decay setup, debugging loss spikes/NaN, init schemes, normalization
-  choice, mixed precision footguns, or μP transfer. Do NOT load for architecture
-  selection, inference/serving, distributed-systems sharding topology, RL dynamics,
-  or pure data-pipeline perf — those don't need this skill. Pairs with `pytorch` for
-  compile/FSDP/profiler.
-  Triggers on: "AdamW", "Lion", "Sophia", "Muon", "Schedule-Free", "weight_decay",
-  "decoupled weight decay", "warmup", "cosine_decay", "WSD", "OneCycle", "linear scaling rule",
-  "muP", "μTransfer", "gradient_clipping", "clip_grad_norm", "mixed_precision", "bfloat16",
-  "GradScaler", "FP8", "transformer engine", "BatchNorm", "LayerNorm", "RMSNorm",
-  "GroupNorm", "PreLN", "PostLN", "Peri-LN", "Kaiming", "Xavier", "Fixup",
-  "residual scaling", "Mixup", "CutMix", "label_smoothing", "EMA", "SWA",
-  "DropPath", "stochastic depth", "loss spike", "spike skip", "NaN gradient".
+  Deep DL-training operational intuition — initialization, optimizer choice
+  (AdamW/Muon/Schedule-Free), decoupled weight decay, LR schedules (cosine/WSD),
+  μP transfer, mixed precision (bfloat16/FP8), normalization (RMSNorm, Peri-LN),
+  NaN forensics, loss-spike rewind.
+  Load when picking optimizer/schedule, weight-decay setup, debugging loss
+  spikes/NaN, normalization choice, or μP transfer. Skip for architecture
+  selection, inference/serving, or sharding topology. Pairs with `pytorch`.
+  Triggers on: "AdamW", "Muon", "Schedule-Free", "decoupled weight decay", "WSD",
+  "muP", "μTransfer", "GradScaler", "bfloat16", "FP8", "RMSNorm", "Peri-LN",
+  "Fixup", "Mixup", "loss spike", "spike skip".
 ---
 
 # DL Training Operational Guide

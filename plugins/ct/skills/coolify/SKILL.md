@@ -1,22 +1,16 @@
 ---
 name: coolify
 description: >
-  Deep Coolify operational intuition — control-plane vs destination split, build-pack
-  detection (Nixpacks/Dockerfile/Compose/Static), env-var build/runtime/precedence,
-  Traefik label generation, magic SERVICE_* variables, deploy webhooks, preview
-  deployments, persistent storage layout, database backups (pg_dump/-Fc),
-  upgrade/downgrade via install.sh, rolling-update prerequisites.
-  Load ONLY when the task is about diagnosing a Coolify deployment, env-var or
-  webhook misbehavior, proxy/Traefik label issues, multi-server destination setup,
-  database backup/restore, or upgrade/rollback. Do NOT load for generic Docker /
-  docker-compose questions, generic Traefik tuning, or "what is a PaaS" — those
-  don't need this skill.
-  Triggers on: "coolify deploy stuck", "coolify webhook", "coolify traefik labels",
-  "coolify FQDN", "coolify env var not applied", "preview deployment", "magic
-  variable SERVICE_FQDN", "coolify backup s3", "coolify upgrade", "coolify rollback",
-  "rolling update not triggering", "coolify proxy port 80 conflict",
-  "Cloudflare Tunnel coolify", "destination not validated", "Sentinel agent",
-  "Nixpacks detection", "build vs runtime variable".
+  Deep Coolify operational intuition — control-plane vs destination
+  split, build-pack detection, env-var precedence, Traefik label
+  generation, magic SERVICE_* variables, webhooks, preview deployments,
+  backups, upgrade/rollback. Load when diagnosing a Coolify deployment,
+  env-var/webhook misbehavior, Traefik label issues, multi-server
+  destinations, or backup/restore. Skip for generic Docker/compose,
+  generic Traefik tuning, or "what is a PaaS". Triggers on: "coolify
+  deploy stuck", "coolify webhook", "coolify traefik labels",
+  "SERVICE_FQDN", "coolify rollback", "Sentinel agent", "Nixpacks
+  detection".
 ---
 
 # Coolify Operational Guide

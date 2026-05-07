@@ -1,21 +1,16 @@
 ---
 name: traefik
 description: >
-  Deep Traefik (v2/v3) operational intuition — provider precedence, ACME challenge
-  debugging, middleware ordering, router rule syntax, v2→v3 breaking changes,
-  Docker/Swarm/Kubernetes label and CRD footguns, OTLP observability migration,
-  TLS options and mTLS, certResolver storage gotchas.
-  Load ONLY when the task involves Traefik static/dynamic config, ACME failures,
-  middleware ordering, router rule debugging, v2→v3 migration, IngressRoute CRDs,
-  or Docker label syntax — including Coolify-embedded Traefik. Do NOT load for
-  generic reverse-proxy concepts, basic HTTP routing theory, or nginx/Caddy/HAProxy
-  questions — those don't need this skill.
-  Triggers on: "traefik labels", "traefik docker labels", "traefik middleware order",
-  "ipallowlist", "ipwhitelist", "acme.json", "acme http challenge", "tls challenge",
-  "dns challenge", "letsencrypt rate limit", "ingressroute", "hostsni", "pathprefix
-  regex", "defaultRuleSyntax", "v2 to v3 traefik", "traefik pilot", "traefik http3",
-  "traefik otlp", "traefik tracing", "traefik certresolver", "coolify traefik",
-  "traefik docker network", "passhostheader".
+  Deep Traefik (v2/v3) operational intuition — provider precedence,
+  ACME challenge debugging, middleware ordering, router rule syntax,
+  v2→v3 breaking changes, Docker/k8s label and CRD footguns, mTLS,
+  certResolver gotchas. Load for static/dynamic config, ACME failures,
+  middleware ordering, rule debugging, v2→v3 migration, IngressRoute
+  CRDs, or Coolify-embedded Traefik. Skip for generic reverse-proxy
+  concepts, basic HTTP routing, or nginx/Caddy/HAProxy. Triggers on:
+  "traefik labels", "traefik middleware order", "acme.json", "tls
+  challenge", "dns challenge", "ingressroute", "defaultRuleSyntax",
+  "coolify traefik".
 ---
 
 # Traefik Operational Guide

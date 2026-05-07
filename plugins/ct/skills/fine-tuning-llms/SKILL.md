@@ -1,25 +1,18 @@
 ---
 name: fine-tuning-llms
 description: >
-  Deep LLM fine-tuning operational intuition — LoRA/QLoRA hyperparameters and merge
-  pitfalls, DPO/IPO/KTO/ORPO/SimPO/GRPO selection and tradeoffs, RLHF→GRPO transition,
-  chat-template footguns, completion-only loss masking, sequence packing with
-  block-diagonal masks, eval contamination and decontamination, catastrophic forgetting
-  mitigation, LR magnitudes and schedules (cosine vs WSD), tool ecosystem (TRL, PEFT,
-  axolotl, unsloth, llama-factory, torchtune).
-  Load ONLY when the task is about post-training open-weights models, picking among
-  preference-optimization methods, configuring LoRA/QLoRA, debugging training that
-  "won't follow chat format", suspecting eval contamination, or choosing a fine-tuning
-  toolchain. Do NOT load for inference/serving (use llm-inference-serving), prompt
-  engineering of closed APIs, RAG pipelines, embedding training, or pretraining from
-  scratch — those don't need this skill.
-  Triggers on: "LoRA", "QLoRA", "PEFT", "lora_alpha", "target_modules", "merge_and_unload",
-  "DPO", "IPO", "KTO", "ORPO", "SimPO", "GRPO", "PPO", "RLHF", "SFT", "TRL",
-  "SFTTrainer", "DPOTrainer", "GRPOTrainer", "axolotl", "unsloth", "llama-factory",
-  "torchtune", "bitsandbytes", "nf4", "double_quant", "paged_adamw", "chat template",
-  "apply_chat_template", "completion_only_loss", "DataCollatorForCompletionOnlyLM",
-  "sequence packing", "cu_seqlens", "reward model", "KL penalty", "beta",
-  "contamination", "MMLU contamination", "catastrophic forgetting", "WSD schedule".
+  Deep LLM fine-tuning operational intuition — LoRA/QLoRA merge pitfalls,
+  preference optimization (DPO/ORPO/SimPO/GRPO), chat-template footguns,
+  completion-only loss masking, sequence packing, eval contamination,
+  toolchain (TRL/axolotl/unsloth/torchtune).
+  Load when post-training open-weights models, picking preference-optimization
+  methods, configuring LoRA/QLoRA, suspecting eval contamination, or choosing a
+  toolchain. Skip for inference/serving (use `llm-inference-serving`), prompt
+  engineering, RAG, or pretraining.
+  Triggers on: "QLoRA", "merge_and_unload", "DPO", "ORPO", "SimPO", "GRPO",
+  "GRPOTrainer", "axolotl", "unsloth", "torchtune", "nf4",
+  "apply_chat_template", "DataCollatorForCompletionOnlyLM", "cu_seqlens",
+  "MMLU contamination", "catastrophic forgetting".
 ---
 
 # LLM Fine-Tuning Operational Guide

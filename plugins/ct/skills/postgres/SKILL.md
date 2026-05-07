@@ -1,17 +1,14 @@
 ---
 name: postgres
 description: >
-  Deep PostgreSQL operational intuition — MVCC, VACUUM/autovacuum, WAL, checkpoints,
-  streaming/logical replication, connection pooling (PgBouncer), deadlock diagnosis,
-  memory layout, performance triage with pg_stat_statements.
-  Load ONLY when the task is about deep operational tuning, incident diagnosis,
-  replication lag, vacuum/autovacuum issues, WAL/checkpoint tuning, connection-pool
-  sizing, or xid wraparound. Do NOT load for ordinary query writing, schema-first
-  design, or standard indexing questions — those don't need this skill.
-  Triggers on: "autovacuum lag", "table bloat", "dead tuples", "MVCC", "xid wraparound",
-  "replication lag", "WAL bloat", "checkpoint tuning", "pgbouncer", "deadlock diagnosis",
-  "pg_stat_statements", "pg_stat_replication", "vacuum stuck", "long-running transaction",
-  "connection pool sizing".
+  Deep PostgreSQL operational intuition — MVCC, VACUUM/autovacuum,
+  WAL/checkpoints, streaming/logical replication, PgBouncer, deadlock
+  diagnosis, pg_stat_statements triage. Load when tuning operationally,
+  diagnosing incidents, replication lag, vacuum issues, pool sizing, or xid
+  wraparound. Skip for ordinary query writing, schema design, or standard
+  indexing. Triggers on: "autovacuum lag", "table bloat", "xid wraparound",
+  "replication lag", "WAL bloat", "pgbouncer", "deadlock diagnosis",
+  "pg_stat_statements", "vacuum stuck".
 credit: "Adapted from planetscale/database-skills (MIT), de-PlanetScale'd and trimmed for ct plugin."
 ---
 

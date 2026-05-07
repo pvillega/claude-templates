@@ -1,19 +1,13 @@
 ---
 name: golang
 description: >
-  Deep Go operational intuition — race detector cost, GC tuning (GOGC/GOMEMLIMIT),
-  GOMAXPROCS in containers, escape analysis, pprof/trace workflow, goroutine leak
-  diagnosis, context propagation, channel/sync gotchas, govulncheck reachability,
-  module replace scope, memory model formalisms.
-  Load ONLY when the task is about runtime tuning, profiling/leak diagnosis, GC
-  pressure, scheduler latency, race-detector decisions, escape-analysis review,
-  or module/build operational quirks. Do NOT load for ordinary Go code writing,
-  goroutine/channel syntax help, idiomatic style debates, or "how do I write a
-  test" — those don't need this skill.
-  Triggers on: "race detector cost", "GOMEMLIMIT", "GOGC tuning", "GOMAXPROCS container",
-  "automaxprocs", "escape analysis", "pprof mutex profile", "block profile", "goroutine leak",
-  "lost cancel", "errgroup vs WaitGroup", "gctrace", "schedtrace", "govulncheck",
-  "go module replace", "memory model", "happens-before".
+  Deep Go operational intuition — GC tuning (GOGC/GOMEMLIMIT), GOMAXPROCS in
+  containers, escape analysis, pprof/trace, goroutine leaks, govulncheck,
+  memory model. Load when tuning runtime, diagnosing leaks/GC pressure,
+  reviewing escape analysis, or hitting module/build quirks. Skip for ordinary
+  Go coding, channel syntax, or style debates. Triggers on: "GOMEMLIMIT",
+  "GOGC tuning", "GOMAXPROCS container", "automaxprocs", "escape analysis",
+  "pprof mutex profile", "goroutine leak", "govulncheck", "happens-before".
 ---
 
 # Go Operational Guide

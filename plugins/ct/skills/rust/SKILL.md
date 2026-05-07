@@ -1,21 +1,16 @@
 ---
 name: rust
 description: >
-  Deep Rust operational intuition — advanced borrow checker patterns, lifetime variance,
-  Pin/Unpin and async state machines, Send/Sync auto-traits, tokio scheduler quirks,
-  unsafe invariants, miri, build-time and runtime profiling, allocator swaps, no_std.
-  Load ONLY when the task is about borrow-checker workarounds, async pin/state-machine
-  pitfalls, unsafe/UB diagnosis, miri runs, tokio runtime tuning, build-time triage,
-  release-profile or panic-strategy tuning, allocator selection, or no_std/embedded.
-  Do NOT load for ordinary Rust coding, basic ownership/Result/Option questions, simple
-  trait design, or beginner cargo workflows — those don't need this skill.
-  Triggers on: "borrow checker error", "lifetime variance", "self-referential future",
-  "pin projection", "Send/Sync error", "tokio task starvation", "spawn_blocking",
-  "block_in_place", "miri", "stacked borrows", "tree borrows", "MaybeUninit",
-  "cargo expand", "cargo flamegraph", "samply", "release profile", "lto", "codegen-units",
-  "panic = abort", "global_allocator", "jemalloc", "no_std", "panic_handler",
-  "cargo build --timings", "mold linker", "sccache", "cargo audit", "cargo deny",
-  "Polonius", "NLL".
+  Deep Rust operational intuition — borrow patterns, lifetime variance,
+  Pin/Unpin and async state machines, Send/Sync, tokio scheduler quirks,
+  unsafe/UB, miri, build/runtime profiling, allocators, no_std. Load
+  for borrow-checker workarounds, async pin pitfalls, unsafe diagnosis,
+  tokio tuning, build-time triage, or no_std/embedded. Skip for ordinary
+  Rust coding, basic ownership/Result/Option, or beginner cargo
+  workflows. Triggers on: "lifetime variance", "self-referential
+  future", "pin projection", "Send/Sync error", "tokio task starvation",
+  "miri", "stacked borrows", "MaybeUninit", "global_allocator",
+  "no_std", "Polonius".
 ---
 
 # Rust Operational Guide

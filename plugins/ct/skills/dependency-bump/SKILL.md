@@ -1,17 +1,13 @@
 ---
 name: dependency-bump
 description: >
-  Detect the project's package ecosystem, run the correct outdated and audit
-  commands, propose a staged bump plan (patch → minor → major), regenerate
-  the lockfile, run tests, and summarise breaking changes. Use when the user
-  says "update dependencies", "bump deps", "bump packages", "upgrade npm",
-  "refresh package-lock", "what's outdated", "check for dep updates", "update
-  my node modules", "cargo update", "pip outdated", "go mod tidy", "dep
-  audit", "security update deps", "patch vulnerabilities in deps", or asks to
-  review outdated packages. Touches only project-local manifests and
-  lockfiles. Never runs global installs. Never commits — returns the diff for
-  user review. For toolchain upgrades (Node/Python/Rust version) this skill
-  is out of scope.
+  Detect the package ecosystem, run outdated/audit commands, propose a staged
+  bump plan (patch → minor → major), regenerate the lockfile, run tests, and
+  summarise breaking changes. Use when the user says "update dependencies",
+  "bump deps", "what's outdated", "cargo update", "pip outdated", "go mod
+  tidy", or "security update deps". Touches only project-local manifests and
+  lockfiles. Never global installs, never commits — returns the diff for user
+  review. Toolchain upgrades (Node/Python/Rust version) are out of scope.
 tools: Bash, Read, Grep, Glob, Edit, WebFetch, Skill
 model: opus
 color: blue

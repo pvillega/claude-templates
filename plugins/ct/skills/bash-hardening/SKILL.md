@@ -1,19 +1,13 @@
 ---
 name: bash-hardening
 description: >
-  Deep bash correctness intuition — the subtle traps in `set -euo pipefail`,
-  IFS / word-splitting, quoting, parameter expansion, `[[ ]]` vs `[ ]` vs `(( ))`,
-  trap inheritance, process substitution, arrays, version-gated features, and
-  ShellCheck-flagged "looks right but isn't" patterns.
-  Load ONLY when the task is writing or hardening non-trivial bash scripts —
-  installers, CI pipelines, ops tooling, anything that must run unattended.
-  Do NOT load for "what is a shell", basic if/while/for syntax, one-shot
-  interactive commands, or zsh/fish/POSIX-sh-only work — those don't need this skill.
-  Triggers on: "set -e not triggering", "errexit edge case", "pipefail",
-  "nounset empty array", "IFS word splitting", "trap ERR", "trap EXIT cleanup",
-  "process substitution", "PIPESTATUS", "associative array bash 3.2",
-  "macOS bash", "shellcheck SC2086", "SC2155", "harden bash script",
-  "robust bash", "shebang strict mode".
+  Deep bash correctness — `set -euo pipefail` traps, IFS/word-splitting, trap
+  inheritance, process substitution, array gotchas, version-gated features,
+  ShellCheck "looks right but isn't" patterns. Load when writing or hardening
+  non-trivial bash scripts (installers, CI, unattended ops). Skip for basic
+  if/while/for, one-shot interactive commands, or zsh/fish/POSIX-sh work.
+  Triggers on: "set -e not triggering", "pipefail", "trap ERR", "PIPESTATUS",
+  "macOS bash 3.2", "shellcheck SC2086", "harden bash script", "robust bash".
 ---
 
 # Bash Hardening Guide

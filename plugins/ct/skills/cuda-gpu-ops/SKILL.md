@@ -1,24 +1,15 @@
 ---
 name: cuda-gpu-ops
 description: >
-  Deep GPU/CUDA operational intuition — nvidia-smi/dcgm field meanings, NCCL env-var
-  tuning and topology debugging, MIG vs MPS vs time-slicing tradeoffs, NVLink/NVSwitch/
-  InfiniBand/GPUDirect interconnect, Nsight Systems/Compute profiling workflow, power/
-  thermal/ECC diagnosis, Xid catalog and RMA thresholds, Hopper (TMA/FP8/wgmma/DSMEM)
-  and Blackwell (FP4/NVLink5/decompression) specifics, CUDA stream gotchas, allocator
-  fragmentation.
-  Load ONLY when the task is about cluster-level GPU debugging, distributed-training
-  hangs, multi-tenant sharing decisions, interconnect sizing, profiling, power/thermal
-  capping, ECC/Xid diagnosis, or Hopper/Blackwell architecture-specific tuning. Do NOT
-  load for plain training-loop authoring, model architecture, dataloader perf, ROCm/
-  Gaudi/MPS, or cloud SKU billing — those don't need this skill.
-  Triggers on: "nvidia-smi", "dcgm", "dcgm-exporter", "DCGM_FI_PROF", "NCCL", "NCCL_DEBUG",
-  "NCCL_IB_HCA", "NCCL_SOCKET_IFNAME", "NCCL_TOPO_FILE", "NCCL_P2P_DISABLE", "MIG",
-  "MPS", "NVLink", "NVSwitch", "InfiniBand", "GPUDirect RDMA", "GPUDirect Storage",
-  "nvidia-peermem", "nsys", "ncu", "Nsight", "CUPTI", "Xid", "ECC", "row remapping",
-  "page retirement", "persistence mode", "TMA", "wgmma", "FP8", "FP4", "transformer engine",
-  "DSMEM", "Hopper", "Blackwell", "GB200", "HBM3e", "cudaMallocAsync", "default stream",
-  "expandable_segments".
+  Deep GPU/CUDA operational intuition — nvidia-smi/dcgm fields, NCCL
+  tuning, MIG vs MPS, NVLink/InfiniBand/GPUDirect, Nsight profiling,
+  Xid/ECC diagnosis, Hopper/Blackwell specifics. Load when debugging
+  cluster-level GPU issues, distributed-training hangs, multi-tenant
+  sharing, interconnect sizing, or architecture tuning. Skip for
+  training-loop authoring, model architecture, dataloader perf, or
+  ROCm/Gaudi. Triggers on: "nvidia-smi", "DCGM_FI_PROF",
+  "NCCL_TOPO_FILE", "MIG", "NVLink", "GPUDirect RDMA", "nsys", "Xid",
+  "ECC row remapping", "TMA", "FP8", "Hopper", "Blackwell".
 ---
 
 # GPU/CUDA Operational Guide

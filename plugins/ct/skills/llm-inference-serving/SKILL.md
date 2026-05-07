@@ -1,25 +1,17 @@
 ---
 name: llm-inference-serving
 description: >
-  Deep LLM-inference-serving operational intuition — vLLM V1, SGLang RadixAttention,
-  TensorRT-LLM, TGI, llama.cpp tradeoffs; PagedAttention and KV-cache math (MHA/GQA/MLA),
-  continuous batching and chunked prefill, prefix caching, prefill/decode arithmetic
-  intensity and disaggregated serving (DistServe, Splitwise, Mooncake), speculative
-  decoding (n-gram, Medusa, EAGLE-3, MTP), quantization formats (FP8/NVFP4/AWQ/GPTQ/GGUF),
-  TP/PP/EP for MoE (DeepSeek EPLB/LPLB), TTFT/TPOT/goodput.
-  Load ONLY when the task is about serving-engine knob tuning, KV-cache sizing,
-  prefill/decode batching design, quantization-format selection for deployment,
-  speculative-decoding choice, MoE/parallelism layout, or disaggregated serving.
-  Do NOT load for fine-tuning/training, embeddings/reranker serving, prompt
-  engineering, or hosted-API integration — those don't need this skill.
-  Triggers on: "vLLM", "SGLang", "TensorRT-LLM", "TGI", "llama.cpp", "MLC-LLM",
-  "PagedAttention", "RadixAttention", "continuous batching", "chunked prefill",
-  "prefix caching", "FP8 KV cache", "kv-cache-dtype", "speculative decoding",
-  "EAGLE-3", "Medusa", "n-gram decoding", "prompt lookup", "MLA", "GQA",
-  "AWQ", "GPTQ", "Marlin", "Machete", "GGUF", "NVFP4", "MXFP4", "FP8 W8A8",
-  "DistServe", "Mooncake", "Splitwise", "disaggregated prefill", "expert parallelism",
-  "EPLB", "capacity factor", "TTFT", "TPOT", "ITL", "goodput", "RoPE scaling",
-  "sliding window", "--gpu-memory-utilization", "--max-num-batched-tokens".
+  Deep LLM-inference-serving operational intuition — vLLM, SGLang RadixAttention,
+  TensorRT-LLM tradeoffs; PagedAttention and KV-cache math, chunked prefill,
+  prefix caching, disaggregated serving (DistServe, Mooncake), speculative
+  decoding, quantization, MoE parallelism, TTFT/TPOT.
+  Load when tuning serving-engine knobs, KV-cache sizing, batching design,
+  quantization-format selection, speculative-decoding choice, or MoE layout.
+  Skip for fine-tuning, embeddings serving, or hosted-API integration.
+  Triggers on: "vLLM", "SGLang", "TensorRT-LLM", "PagedAttention",
+  "RadixAttention", "chunked prefill", "prefix caching", "kv-cache-dtype",
+  "EAGLE-3", "Medusa", "MLA", "AWQ", "NVFP4", "DistServe", "Mooncake", "EPLB",
+  "TTFT", "TPOT", "goodput".
 ---
 
 # LLM Inference Serving Operational Guide

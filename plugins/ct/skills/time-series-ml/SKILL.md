@@ -1,28 +1,17 @@
 ---
 name: time-series-ml
 description: >
-  Deep time-series ML operational intuition — walk-forward / rolling-origin CV with
-  correct gap, temporal-leakage audit (future regressors, rolling-stat shift,
-  bidirectional fill), ADF+KPSS stationarity decision matrix and differencing,
-  multi-seasonal decomposition (STL/MSTL) and Fourier features, direct-vs-recursive-vs-
-  DirRec multi-step, probabilistic forecasting (pinball, CRPS, conformal MAPIE/EnbPI),
-  hierarchical reconciliation (BU/TD/MinT), foundation models 2024–2026 (Chronos-2,
-  TimesFM 2.5, MOIRAI 2.0, Toto, Lag-Llama), neural architectures (N-BEATS/N-HiTS/TFT/
-  PatchTST/iTransformer/DLinear), MASE-vs-MAPE, drift detectors (ADWIN/Page-Hinkley).
-  Load ONLY when the task is forecasting / time-series — designing CV under temporal
-  ordering, choosing local-vs-global modeling, selecting a foundation model vs tuned
-  baseline, configuring probabilistic intervals, hierarchical reconciliation, or drift
-  monitoring. Do NOT load for general supervised tabular ML (use `classical-ml-pitfalls`),
-  causal inference / DiD, LLM token sequences, recommender sequences, or survival
-  analysis — those don't need this skill.
-  Triggers on: "forecasting", "time series", "walk-forward", "rolling-origin",
-  "TimeSeriesSplit", "ExpandingWindowSplitter", "SlidingWindowSplitter", "temporal leakage",
-  "lag features", "ARIMA", "Prophet", "STL", "ADF", "KPSS", "MASE", "pinball loss",
-  "CRPS", "quantile forecast", "conformal prediction", "Chronos", "Chronos-2",
-  "TimeGPT", "TimesFM", "MOIRAI", "Toto", "Lag-Llama", "N-BEATS", "N-HiTS",
-  "TFT", "PatchTST", "iTransformer", "DLinear", "hierarchical reconciliation",
-  "MinT", "concept drift", "ADWIN", "Page-Hinkley", "statsforecast", "mlforecast",
-  "neuralforecast", "sktime", "darts".
+  Deep time-series ML operational intuition — walk-forward CV with gap,
+  temporal-leakage audit, probabilistic forecasting (pinball, CRPS, conformal),
+  hierarchical reconciliation, foundation models (Chronos, TimesFM, MOIRAI),
+  drift detection.
+  Load when designing CV under temporal ordering, foundation-model vs tuned
+  baseline, probabilistic intervals, reconciliation, or drift monitoring. Skip
+  for tabular ML (use `classical-ml-pitfalls`), causal inference, or survival
+  analysis.
+  Triggers on: "walk-forward", "TimeSeriesSplit", "temporal leakage", "MASE",
+  "pinball loss", "CRPS", "conformal prediction", "Chronos", "TimesFM", "MOIRAI",
+  "N-BEATS", "PatchTST", "MinT", "ADWIN", "statsforecast", "neuralforecast".
 ---
 
 # Time-Series ML Operational Guide

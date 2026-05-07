@@ -1,21 +1,16 @@
 ---
 name: kubernetes
 description: >
-  Deep Kubernetes operational intuition — QoS/eviction, scheduler failure diagnosis,
-  pod lifecycle and exit-code triage, ephemeral-container debugging, DNS/NetworkPolicy
-  subtleties, PV/PVC lifecycle, rollout/PDB/HPA behavior, etcd hygiene.
-  Load ONLY when the task is about cluster-level debugging, eviction/OOM/CrashLoop
-  triage, scheduling failures (Pending pods), networking weirdness (DNS latency,
-  policy not applying), storage stuck in Terminating, rollout/HPA/PDB tuning, or
-  control-plane operations. Do NOT load for "what is a Pod/Deployment/Service",
-  basic kubectl, manifest authoring, or Helm chart questions — those don't need
-  this skill.
-  Triggers on: "OOMKilled", "CrashLoopBackOff", "ImagePullBackOff", "Pending pod",
-  "evicted", "QoS class", "ephemeral container", "kubectl debug", "ndots", "NetworkPolicy
-  not blocking", "PVC stuck Terminating", "WaitForFirstConsumer", "PodDisruptionBudget",
-  "rolling update stuck", "HPA not scaling down", "preStop", "terminationGracePeriod",
-  "init container", "native sidecar", "etcd defrag", "Ingress v1beta1", "topology spread",
-  "taint NoExecute", "PriorityClass preemption", "server-side apply".
+  Deep Kubernetes operational intuition — QoS/eviction, scheduler
+  failures, pod lifecycle and exit-code triage, DNS/NetworkPolicy
+  subtleties, PV/PVC lifecycle, rollout/PDB/HPA, etcd hygiene. Load for
+  cluster-level debugging, OOM/CrashLoop triage, Pending pods,
+  networking weirdness, stuck storage, rollout tuning, or control-plane
+  ops. Skip for "what is a Pod/Deployment", basic kubectl, manifest
+  authoring, or Helm chart questions. Triggers on: "OOMKilled",
+  "CrashLoopBackOff", "ImagePullBackOff", "ephemeral container",
+  "ndots", "PVC stuck Terminating", "PodDisruptionBudget", "preStop",
+  "native sidecar", "etcd defrag".
 ---
 
 # Kubernetes Operational Guide

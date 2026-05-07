@@ -1,20 +1,16 @@
 ---
 name: uv-python
 description: >
-  Deep operational intuition for uv (Astral's Rust-based Python packaging/runtime
-  manager) — project model, lockfile semantics, workspaces, dependency groups
-  (PEP 735), `[tool.uv.sources]`, build-isolation, managed Python toolchains,
-  caching/link-modes, CI patterns, and migration gotchas from pip/pip-tools/poetry/pipx.
-  Load ONLY when the task involves uv-specific workflow choices, lockfile behaviour,
-  workspace layout, dependency-source quirks, build-isolation/wheels-only packages,
-  cross-platform resolution, or migrating an existing project to uv. Do NOT load
-  for ordinary Python coding, library API questions, or generic packaging primers
-  that don't depend on uv internals.
-  Triggers on: "uv add vs uv pip install", "uv lock", "uv sync --frozen", "uv sync --locked",
-  "uv.lock universal resolution", "uv workspace members", "tool.uv.sources", "tool.uv.index",
-  "dependency-groups PEP 735", "uv tool install vs uvx", "uv build backend", "uv migration from poetry",
-  "uv migration from pip-tools", "uv no-build-isolation", "uv requires-python", "uv python pin",
-  "UV_LINK_MODE", "UV_COMPILE_BYTECODE", "uv cache prune", "PEP 723 inline script", "uv run --script".
+  Deep uv (Astral Python packaging/runtime) operational intuition —
+  project model, lockfile semantics, workspaces, PEP 735 dependency
+  groups, `[tool.uv.sources]`, build-isolation, managed Python,
+  migration from pip/poetry/pipx. Load for uv workflow choices,
+  lockfile behaviour, workspace layout, dependency-source quirks,
+  build-isolation, or migration. Skip for ordinary Python coding,
+  library APIs, or generic packaging primers. Triggers on: "uv lock",
+  "uv sync --frozen", "uv.lock universal resolution",
+  "tool.uv.sources", "dependency-groups PEP 735", "uvx",
+  "no-build-isolation", "UV_LINK_MODE", "PEP 723 inline script".
 ---
 
 # uv (Astral) Operational Guide

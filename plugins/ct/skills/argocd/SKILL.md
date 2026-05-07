@@ -1,21 +1,16 @@
 ---
 name: argocd
 description: >
-  Deep ArgoCD operational intuition — sync waves and hook lifecycle, ApplicationSet
-  generators, Sync vs Health distinction, drift root causes (mutating webhooks, HPA,
-  defaulting webhooks), sync options (`Replace`, `ServerSideApply`, `RespectIgnoreDifferences`),
-  AppProject constraints, rollback semantics, multi-cluster patterns.
-  Load ONLY when the task is about sync ordering, hook design, drift diagnosis,
-  ApplicationSet generator selection, rollback planning, AppProject scoping, or
-  multi-cluster registration. Do NOT load for ordinary "what is GitOps", initial
-  ArgoCD install walkthroughs, or basic Application YAML authoring — those don't
-  need this skill.
-  Triggers on: "sync wave", "sync phase", "presync hook", "postsync hook", "syncfail",
-  "postdelete hook", "applicationset generator", "matrix generator", "cluster generator",
-  "out of sync drift", "hpa replicas drift", "mutating webhook drift", "ignoreDifferences",
-  "ServerSideApply", "RespectIgnoreDifferences", "PruneLast", "Replace=true", "argocd app rollback",
-  "self-heal", "appproject sync window", "argocd-image-updater", "preservedFields",
-  "app-of-apps cascade", "argocd notifications".
+  Deep ArgoCD operational intuition — sync waves and hook lifecycle,
+  ApplicationSet generators, Sync vs Health, drift root causes, sync
+  options, AppProject constraints, rollback, multi-cluster. Load for
+  sync ordering, hook design, drift diagnosis, generator selection,
+  rollback planning, or multi-cluster registration. Skip for "what is
+  GitOps", install walkthroughs, or basic Application YAML. Triggers
+  on: "sync wave", "presync hook", "syncfail", "applicationset
+  generator", "matrix generator", "hpa replicas drift",
+  "ignoreDifferences", "ServerSideApply", "Replace=true", "self-heal",
+  "app-of-apps cascade".
 ---
 
 # ArgoCD Operational Guide

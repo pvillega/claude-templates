@@ -1,20 +1,16 @@
 ---
 name: hetzner
 description: >
-  Deep Hetzner operational intuition — Cloud vs Robot vs Storage Box product split,
-  server-type taxonomy (cx/cpx/ccx/cax/ax), region/feature availability matrix,
-  IPv4 cost model, free egress caps, snapshot vs backup vs image distinctions,
-  firewall default-deny semantics, hcloud CLI patterns, API token scoping,
-  Floating-IP guest-side aliasing, cloud-init datasource, Terraform provider drift.
-  Load ONLY when the task is about choosing/sizing Hetzner resources, planning a
-  migration to/from Hetzner, automating with hcloud/Terraform/cloud-init, or
-  diagnosing Hetzner-specific gotchas. Do NOT load for generic IaaS questions,
-  Linux admin, or non-Hetzner clouds — those don't need this skill.
-  Triggers on: "hetzner cloud", "hcloud cli", "hcloud_server", "cax11",
-  "cpx21", "ccx", "fsn1", "nbg1", "hel1", "ashburn hetzner",
-  "hetzner robot", "ax101", "hetzner snapshot", "hetzner backup",
-  "primary ip cost", "without-ipv4", "vswitch", "floating ip hetzner",
-  "hetzner firewall", "storage box", "hetzner load balancer".
+  Deep Hetzner operational intuition — Cloud vs Robot vs Storage Box
+  split, server-type taxonomy, region availability, IPv4 cost model,
+  snapshot vs backup vs image, firewall default-deny, hcloud CLI,
+  Floating-IP aliasing, cloud-init, Terraform provider drift. Load when
+  sizing Hetzner resources, migrating to/from Hetzner, automating with
+  hcloud/Terraform, or diagnosing Hetzner-specific gotchas. Skip for
+  generic IaaS, Linux admin, or non-Hetzner clouds. Triggers on:
+  "hcloud cli", "hcloud_server", "cax11", "cpx21", "fsn1", "hetzner
+  robot", "primary ip cost", "without-ipv4", "vswitch", "floating ip
+  hetzner", "storage box".
 ---
 
 # Hetzner Operational Guide

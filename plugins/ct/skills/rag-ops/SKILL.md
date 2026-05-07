@@ -1,26 +1,17 @@
 ---
 name: rag-ops
 description: >
-  Deep RAG application-layer operational intuition — chunking strategies (fixed,
-  recursive, semantic, late chunking, Anthropic contextual retrieval), 2026 embedding-
-  model landscape, reranker economics (cross-encoder, ColBERT/ColBERTv2, ColPali),
-  hybrid retrieval (BM25 + dense + RRF k=60, SPLADE-v3), query transformations
-  (HyDE, multi-query, decomposition), evaluation (RAGAS/TruLens, LLM-judge bias),
-  hallucination detection and citation grounding, embedding drift and index freshness,
-  long-context-vs-RAG decision, multimodal RAG.
-  Load ONLY when the task is about RAG application design / tuning — chunking choices,
-  embedding-model selection, reranker integration, eval/golden-set design, hallucination
-  audits, embedding-version migration, or long-context-vs-RAG sizing. Do NOT load for
-  ANN index/data-structure choice (use vector-search), embedding-model fine-tuning,
-  pure prompt engineering without retrieval, or LLM tool/agent orchestration — those
-  don't need this skill. Pairs with `vector-search` for the storage layer.
-  Triggers on: "chunking strategy", "late chunking", "contextual retrieval",
-  "recursive splitter", "token-aware split", "embedding model selection", "MTEB",
-  "BGE-M3", "Voyage-3", "Cohere Embed v4", "Matryoshka embeddings", "hybrid retrieval",
-  "BM25 + dense", "SPLADE-v3", "RRF", "reranker", "ColBERT", "ColBERTv2", "ColPali",
-  "HyDE", "RAG-Fusion", "RAGAS", "TruLens", "faithfulness", "groundedness",
-  "Citations API", "embedding drift", "index freshness", "long-context vs RAG",
-  "lost in the middle", "context rot", "multimodal RAG", "Self-RAG", "CRAG".
+  Deep RAG application-layer operational intuition — chunking (late chunking,
+  contextual retrieval), embedding-model landscape, reranker economics (ColBERT,
+  ColPali), hybrid retrieval (BM25 + dense + RRF, SPLADE-v3), evaluation (RAGAS,
+  judge bias), grounding, long-context-vs-RAG.
+  Load when designing chunking, embedding-model selection, reranker integration,
+  eval design, hallucination audits, or long-context-vs-RAG sizing. Skip for ANN
+  index choice (use `vector-search`), embedding fine-tuning, or prompt
+  engineering. Pairs with `vector-search`.
+  Triggers on: "late chunking", "contextual retrieval", "MTEB", "BGE-M3",
+  "Matryoshka embeddings", "SPLADE-v3", "RRF", "ColBERTv2", "ColPali", "HyDE",
+  "RAGAS", "groundedness", "lost in the middle", "Self-RAG", "CRAG".
 ---
 
 # RAG Operational Guide

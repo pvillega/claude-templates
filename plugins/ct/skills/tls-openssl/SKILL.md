@@ -1,18 +1,13 @@
 ---
 name: tls-openssl
 description: >
-  Deep TLS / openssl operational debugging — s_client handshake forensics, chain
-  validation, ACME challenge mechanics, OCSP stapling, mTLS, file-format conversion
-  (PEM/DER/PKCS#12/JKS), TLS 1.3 specifics, Certificate Transparency.
-  Load ONLY when the task is "why does TLS not connect", cert chain debugging, ACME
-  rate-limit / challenge failure, OCSP stapling diagnosis, mTLS setup, or format
-  conversion between keystores. Do NOT load for ordinary "what is HTTPS" or basic
-  asymmetric crypto explanations — those don't need this skill.
-  Triggers on: "openssl s_client", "cert chain", "untrusted certificate", "verify error",
-  "SNI mismatch", "ALPN", "OCSP stapling", "must-staple", "ACME challenge",
-  "Let's Encrypt rate limit", "HTTP-01", "DNS-01", "TLS-ALPN-01", "PKCS12 convert",
-  "PEM to DER", "JKS keystore", "mTLS client cert", "TLS handshake fail",
-  "certificate expired", "self-signed in chain", "missing intermediate", "wrong cert served".
+  Deep TLS/openssl debugging — s_client handshake forensics, chain validation,
+  ACME mechanics, OCSP stapling, mTLS, keystore conversion (PEM/DER/PKCS#12/JKS).
+  Load when TLS will not connect, debugging cert chains, ACME failures, OCSP
+  stapling, mTLS setup, or keystore conversion. Skip for "what is HTTPS" or
+  basic crypto. Triggers on: "openssl s_client", "verify error", "SNI mismatch",
+  "OCSP stapling", "ACME challenge", "HTTP-01", "DNS-01", "PKCS12 convert",
+  "mTLS client cert", "missing intermediate".
 ---
 
 # TLS / openssl Operational Guide

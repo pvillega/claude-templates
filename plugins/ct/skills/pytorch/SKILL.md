@@ -1,27 +1,17 @@
 ---
 name: pytorch
 description: >
-  Deep PyTorch operational intuition — torch.compile (Dynamo/Inductor) recompile and
-  graph-break diagnosis, CUDA OOM and allocator tuning, FSDP2 vs FSDP1 vs DDP,
-  AMP/bfloat16 vs FP16+GradScaler, DataLoader bottleneck tuning, Profiler+Kineto and
-  memory_viz, NaN/anomaly mode cost, deterministic algorithms, SDPA/FlexAttention
-  backends, version-by-version feature trail (2.4–2.8).
-  Load ONLY when the task is about torch.compile diagnosis, CUDA OOM/fragmentation,
-  FSDP/DDP setup or sharding choice, mixed-precision policy, DataLoader stalls,
-  profiler/memory-snapshot interpretation, attention-backend selection, or determinism
-  tradeoffs. Do NOT load for plain training-loop authoring, model architecture choice,
-  generic loss-curve debugging, or HuggingFace API surface that doesn't touch torch
-  knobs — those don't need this skill. For training fundamentals (init, optimizer,
-  scheduler, normalization), pair with `dl-training`.
-  Triggers on: "torch.compile", "TorchDynamo", "TorchInductor", "AOTInductor",
-  "fullgraph", "max-autotune", "graph break", "TORCH_LOGS", "tlparse",
-  "PYTORCH_CUDA_ALLOC_CONF", "expandable_segments", "max_split_size_mb",
-  "memory._snapshot", "memory_viz", "FSDP2", "fully_shard", "MixedPrecisionPolicy",
-  "find_unused_parameters", "static_graph", "GradScaler", "torch.amp.autocast",
-  "scaled_dot_product_attention", "FlexAttention", "SDPBackend",
-  "use_deterministic_algorithms", "CUBLAS_WORKSPACE_CONFIG", "torchtitan",
-  "torch.compiler.set_stance", "register_full_backward_hook", "persistent_workers",
-  "prefetch_factor".
+  Deep PyTorch operational intuition — torch.compile recompile and graph-break
+  diagnosis, CUDA allocator tuning, FSDP2 vs FSDP1 vs DDP, mixed-precision policy,
+  DataLoader bottlenecks, memory_viz, FlexAttention backends, determinism.
+  Load when diagnosing torch.compile, CUDA OOM, FSDP/DDP setup, DataLoader stalls,
+  memory-snapshot interpretation, or attention-backend selection. Skip for plain
+  training-loop authoring or architecture choice. For training fundamentals pair
+  with `dl-training`.
+  Triggers on: "torch.compile", "TorchInductor", "AOTInductor", "fullgraph",
+  "graph break", "TORCH_LOGS", "tlparse", "PYTORCH_CUDA_ALLOC_CONF",
+  "expandable_segments", "memory._snapshot", "FSDP2", "fully_shard",
+  "MixedPrecisionPolicy", "FlexAttention", "torchtitan".
 ---
 
 # PyTorch Operational Guide

@@ -1,24 +1,16 @@
 ---
 name: grafana
 description: >
-  Deep operational intuition for the Grafana stack — Prometheus/Mimir cardinality
-  cost model, PromQL/LogQL pitfalls, recording vs alerting rule semantics, alert
-  state lifecycle, dashboard variable scoping, provisioning + UID stability,
-  histogram bucket math, exemplars, Tempo TraceQL, and Alertmanager grouping.
-  Load ONLY when the task is about deep operational tuning, incident diagnosis,
-  cardinality bombs, alert flapping/noise, dashboard provisioning at scale,
-  histogram/quantile correctness, log-pipeline performance, or trace-to-metric
-  correlation. Do NOT load for ordinary panel building, basic PromQL syntax
-  questions, "how do I install Grafana", or first-time dashboard authoring —
-  those don't need this skill.
-  Triggers on: "cardinality bomb", "high cardinality", "rate vs irate",
-  "rate_interval", "histogram_quantile", "le label", "recording rule",
-  "alert flapping", "keep_firing_for", "for clause", "alert state",
-  "logql performance", "structured metadata", "loki cardinality",
-  "dashboard uid", "datasource uid", "provisioning grafana", "mimir limit",
-  "max_global_series_per_user", "exemplars", "traceql", "service graph",
-  "alertmanager group_wait", "group_interval", "vector matching",
-  "group_left", "sum without vs by", "native histograms".
+  Deep Grafana stack operational intuition — Prometheus/Mimir cardinality
+  cost, PromQL/LogQL pitfalls, alert lifecycle, provisioning + UID
+  stability, histogram math, Tempo TraceQL, Alertmanager grouping. Load
+  when diagnosing cardinality bombs, alert flapping, provisioning at
+  scale, quantile correctness, or trace-to-metric correlation. Skip for
+  panel building, basic PromQL, install, or first-time dashboards.
+  Triggers on: "cardinality bomb", "rate vs irate", "histogram_quantile",
+  "recording rule", "keep_firing_for", "loki cardinality",
+  "max_global_series_per_user", "traceql", "group_wait", "group_left",
+  "native histograms".
 ---
 
 # Grafana Stack Operational Guide

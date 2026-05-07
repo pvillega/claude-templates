@@ -1,28 +1,16 @@
 ---
 name: classical-ml-pitfalls
 description: >
-  Deep classical-ML operational intuition — the leakage taxonomy (target / contamination /
-  group / temporal / preprocessing) and how Pipeline + ColumnTransformer prevent it,
-  cross-validation correctness (StratifiedKFold, GroupKFold, StratifiedGroupKFold,
-  TimeSeriesSplit gap, nested CV), eval under class imbalance (PR-AUC vs ROC-AUC, MCC,
-  threshold tuning, cost-sensitive learning, SMOTE-in-pipeline), calibration (Platt vs
-  isotonic vs Beta vs temperature), categorical encoding (sklearn TargetEncoder cross-
-  fit, CatBoost ordered TS), missing-data handling, XGBoost/LightGBM/CatBoost
-  operational tuning footguns, permutation importance vs TreeSHAP.
-  Load ONLY when the task is about tabular ML rigor — diagnosing too-good-to-be-true
-  CV, designing CV under non-IID rows, calibration, threshold tuning, encoding
-  categoricals correctly, or boosted-tree config. Do NOT load for deep-learning
-  training (use `dl-training`), LLM eval, RL, or time-series forecasting models
-  beyond CV strategy (use `time-series-ml`) — those don't need this skill.
-  Triggers on: "data leakage", "target leakage", "group leakage", "temporal leakage",
-  "preprocessing leakage", "GroupKFold", "TimeSeriesSplit", "StratifiedKFold",
-  "StratifiedGroupKFold", "nested CV", "class imbalance", "PR-AUC", "MCC",
-  "Matthews correlation", "threshold tuning", "Youden's J", "calibration", "Platt scaling",
-  "isotonic", "Brier score", "CalibratedClassifierCV", "TargetEncoder",
-  "ordered target statistics", "early_stopping_rounds", "num_leaves",
-  "monotone_constraints", "enable_categorical", "categorical_features=from_dtype",
-  "IterativeImputer", "missing indicator", "permutation importance", "TreeSHAP",
-  "SMOTE in pipeline", "imblearn".
+  Deep classical-ML operational intuition — leakage taxonomy and Pipeline
+  prevention, CV under non-IID rows, eval under imbalance (PR-AUC, MCC,
+  threshold tuning), calibration, categorical encoding, boosted-tree footguns.
+  Load when diagnosing too-good-to-be-true CV, non-IID CV design, calibration,
+  threshold tuning, or boosted-tree config. Skip for deep-learning training
+  (use `dl-training`), LLM eval, or forecasting (use `time-series-ml`).
+  Triggers on: "target leakage", "group leakage", "GroupKFold",
+  "StratifiedGroupKFold", "nested CV", "PR-AUC", "MCC", "threshold tuning",
+  "Platt scaling", "CalibratedClassifierCV", "TargetEncoder",
+  "ordered target statistics", "monotone_constraints", "TreeSHAP".
 ---
 
 # Classical ML Pitfalls — Operational Guide

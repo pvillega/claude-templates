@@ -1,19 +1,16 @@
 ---
 name: docker-buildkit
 description: >
-  Deep BuildKit operational intuition — frontend syntax pinning, RUN --mount cache/secret/ssh/bind,
-  cache export/import backends (registry/gha/s3/local/inline), multi-platform with QEMU vs native nodes,
-  buildx drivers, multi-stage cache layout, image hardening (distroless, scratch, nonroot), attestations
-  (SBOM, SLSA provenance), buildx bake, GC tuning, rootless caveats.
-  Load ONLY when the task is about BuildKit-specific tuning, cache miss diagnosis, multi-platform builds,
-  build secrets, registry-backed cache, attestations, or hardening final-stage images.
-  Do NOT load for "what is Docker", basic Dockerfile syntax (FROM/COPY/RUN), `docker run`/compose runtime,
-  or container orchestration (Kubernetes, Swarm) — those don't need this skill.
-  Triggers on: "buildkit cache", "RUN --mount", "build secret", "syntax=docker/dockerfile",
-  "cache-to registry", "cache-from gha", "buildx bake", "multi-platform build", "linux/arm64 emulation",
-  "QEMU build slow", "COPY --link", "distroless", "nonroot user", "SBOM attestation",
-  "SLSA provenance", "buildx prune", "buildx du", "rootless buildkit", "docker-container driver",
-  ".dockerignore", "build cache invalidation".
+  Deep BuildKit operational intuition — frontend pinning, RUN --mount
+  (cache/secret/ssh), cache export/import backends, multi-platform
+  QEMU vs native, buildx drivers, image hardening, SBOM/SLSA
+  attestations, rootless caveats. Load for BuildKit tuning, cache miss
+  diagnosis, multi-platform builds, build secrets, registry cache, or
+  image hardening. Skip for basic Dockerfile syntax, `docker run`/
+  compose runtime, or orchestration. Triggers on: "RUN --mount",
+  "syntax=docker/dockerfile", "cache-to registry", "cache-from gha",
+  "buildx bake", "COPY --link", "distroless", "SLSA provenance",
+  "rootless buildkit".
 ---
 
 # BuildKit Operational Guide

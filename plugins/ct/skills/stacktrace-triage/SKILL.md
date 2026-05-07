@@ -1,18 +1,12 @@
 ---
 name: stacktrace-triage
 description: >
-  Parse a pasted stack trace or error, identify the language/runtime,
-  separate user-code frames from library frames, locate the top user frame in
-  source, and produce a ranked top-3 hypothesis tree pointing at the
-  proximate cause. Read-only analysis — does NOT edit code, does NOT
-  reproduce the error, does NOT propose a fix. Use when the user says
-  "here's the stack trace", "this error", "investigate this traceback",
-  "panic at", "NullPointerException in", "unhandled promise rejection",
-  "uncaught exception", "segfault", "this exception", "triage this error",
-  "why did this crash", "what's causing this stack trace", "help me
-  understand this error", or pastes a multi-line stack/panic/traceback. The
-  output points at the next diagnostic step — not a patch. For the patch,
-  dispatch the `debugger` agent afterwards to reproduce, verify, and fix.
+  Parse a pasted stack trace, identify the runtime, separate user from library
+  frames, locate the top user frame in source, and produce a ranked top-3
+  hypothesis tree. Read-only — does NOT edit code, reproduce, or propose a fix.
+  Use when the user says "here's the stack trace", "investigate this
+  traceback", "why did this crash", "triage this error", "segfault", or pastes
+  a panic/traceback. For the patch, dispatch `debugger` to reproduce and fix.
 tools: Read, Grep, Glob, Skill
 model: opus
 color: blue

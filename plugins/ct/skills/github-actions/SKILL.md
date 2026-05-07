@@ -1,21 +1,16 @@
 ---
 name: github-actions
 description: >
-  Deep GitHub Actions operational intuition — concurrency groups, OIDC federation
-  (AWS/GCP/Azure), matrix include/exclude semantics, composite vs reusable workflow
-  distinctions, cache scope rules, runner image versioning, expression injection,
-  pull_request_target footguns, and v4 artifact/cache breaking changes.
-  Load ONLY when the task is about workflow operational gotchas, security hardening,
-  trigger semantics, OIDC setup, cache/artifact behavior, runner-image pinning, or
-  reusable-vs-composite design choices. Do NOT load for first-time "write me a CI
-  workflow" YAML — basic step composition does not need this skill.
-  Triggers on: "pull_request_target", "pwn request", "expression injection",
-  "OIDC trust", "workload identity", "concurrency group", "cancel-in-progress",
-  "matrix include exclude", "fail-fast", "reusable workflow", "composite action",
-  "secrets inherit", "actions/cache v4", "actions/upload-artifact v4",
-  "ubuntu-latest pin", "self-hosted runner ephemeral", "GITHUB_TOKEN permissions",
-  "id-token write", "workflow_run trigger", "schedule cron drift",
-  "hashFiles restore-keys", "add-mask", "fork PR secrets".
+  Deep GitHub Actions operational intuition — concurrency groups, OIDC
+  federation, matrix semantics, composite vs reusable workflows, cache
+  scope, expression injection, pull_request_target footguns, v4
+  artifact/cache breaking changes. Load for workflow gotchas, security
+  hardening, OIDC setup, cache behavior, runner pinning, or reusable-
+  vs-composite design. Skip for first-time CI workflow authoring.
+  Triggers on: "pull_request_target", "pwn request", "expression
+  injection", "OIDC trust", "reusable workflow", "actions/cache v4",
+  "actions/upload-artifact v4", "GITHUB_TOKEN permissions", "id-token
+  write", "fork PR secrets".
 ---
 
 # GitHub Actions Operational Guide

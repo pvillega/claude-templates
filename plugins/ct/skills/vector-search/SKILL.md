@@ -1,24 +1,15 @@
 ---
 name: vector-search
 description: >
-  Deep vector / ANN search operational intuition — HNSW (M, efConstruction, efSearch)
-  and IVF (nlist, nprobe) tuning math, PQ/SQ/BQ quantization tradeoffs and ADC, distance-
-  metric correctness (the cosine-via-IP normalization trap), pgvector specifics
-  (halfvec, iterative_scan, maintenance_work_mem), filter-aware ANN (pre/post-filter,
-  ACORN, Qdrant payload links), hybrid retrieval (BM25 + dense + RRF, SPLADE),
-  DiskANN/Vamana for billion-scale, embedding-lifecycle drift handling.
-  Load ONLY when the task is about ANN index sizing/tuning, recall-vs-latency tradeoffs,
-  vector-DB selection, filter-aware search design, or embedding-version migration. Do
-  NOT load for embedding-model fine-tuning, RAG-application design (chunking, retrieval
-  evaluation), generic SQL/Postgres tuning, or LLM ranker training — those don't need
-  this skill. Pairs with `rag-ops` for the application layer.
-  Triggers on: "HNSW", "efSearch", "efConstruction", "IVF", "nlist", "nprobe", "PQ",
-  "IVF-PQ", "scalar quantization", "SQ8", "halfvec", "binary quantization", "ADC",
-  "recall@k", "ann-benchmarks", "pgvector", "iterative_scan", "hnsw.ef_search",
-  "Qdrant", "Weaviate", "Milvus", "Pinecone", "Chroma", "FAISS", "hnswlib", "ScaNN",
-  "DiskANN", "Vamana", "ACORN", "filterable HNSW", "RRF", "SPLADE", "BM25",
-  "hybrid search", "oversampling", "rescoring", "shadow index", "embedding drift",
-  "growing segment", "sealed segment", "IndexFlatIP", "cosine vs IP".
+  Deep vector / ANN search operational intuition — HNSW/IVF tuning,
+  PQ/SQ/BQ quantization, the cosine-via-IP trap, pgvector internals,
+  filter-aware ANN, hybrid retrieval, embedding drift. Load when sizing
+  ANN indexes, picking a vector DB, designing filter-aware search, or
+  migrating embedding versions. Skip for embedding-model fine-tuning,
+  RAG-app design, generic Postgres tuning, or ranker training. Pairs
+  with `rag-ops` for the application layer. Triggers on: "HNSW",
+  "efSearch", "nprobe", "halfvec", "iterative_scan", "ACORN", "RRF",
+  "DiskANN", "recall@k", "cosine vs IP", "pgvector", "Qdrant".
 ---
 
 # Vector & ANN Search Operational Guide

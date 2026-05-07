@@ -1,21 +1,16 @@
 ---
 name: redis
 description: >
-  Deep Redis operational intuition — RDB/AOF persistence math, eviction policy
-  semantics, SLOWLOG/LATENCY/MEMORY diagnostics, cluster vs Sentinel topology,
-  hash slots and resharding, replication backlog tuning, ACLs, Streams vs Pub/Sub,
-  fragmentation handling, and the Valkey/KeyDB/Dragonfly variant landscape.
-  Load ONLY when the task is about deep operational tuning, incident diagnosis,
-  persistence durability tradeoffs, eviction misbehavior, latency spikes,
-  cluster/sentinel topology, replication lag, hot-key detection, ACL hardening,
-  or evaluating a Redis fork. Do NOT load for ordinary key/value work, command
-  syntax lookup, or "what is Redis" — those don't need this skill.
-  Triggers on: "redis persistence", "RDB vs AOF", "appendfsync", "maxmemory-policy",
-  "redis eviction", "redis OOM", "SLOWLOG", "LATENCY DOCTOR", "redis cluster",
-  "hash slot migration", "MOVED redirect", "redis sentinel", "failover quorum",
-  "replication backlog", "PSYNC full resync", "redis fragmentation", "activedefrag",
-  "redis hot key", "bigkeys", "redis ACL", "redis streams", "consumer group",
-  "valkey", "keydb", "dragonfly".
+  Deep Redis operational intuition — RDB/AOF persistence math, eviction
+  policy semantics, SLOWLOG/LATENCY diagnostics, cluster vs Sentinel
+  topology, hash slots/resharding, replication backlog, fragmentation,
+  Valkey/KeyDB/Dragonfly variants. Load for persistence tradeoffs,
+  eviction misbehavior, latency spikes, cluster/sentinel topology,
+  replication lag, hot-key detection, or fork evaluation. Skip for
+  ordinary key/value work, command syntax, or "what is Redis". Triggers
+  on: "RDB vs AOF", "appendfsync", "maxmemory-policy", "SLOWLOG",
+  "MOVED redirect", "failover quorum", "PSYNC full resync", "valkey",
+  "dragonfly".
 ---
 
 # Redis Operational Guide
