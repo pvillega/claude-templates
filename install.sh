@@ -432,7 +432,7 @@ configure_shell_alias_export() {
 # Adds the 'cl' alias to ~/.bashrc and ~/.zshrc if not already present
 add_shell_alias() {
     echo "Configuring shell alias..."
-    local alias_line="alias cl='SLASH_COMMAND_TOOL_CHAR_BUDGET=30000 claude --dangerously-skip-permissions'"
+    local alias_line="alias cl='claude --dangerously-skip-permissions'"
     local added=false
 
     for rc_file in "$HOME/.bashrc" "$HOME/.zshrc"; do

@@ -34,7 +34,7 @@ To completely remove everything installed by this project:
 If you do not use Bash or Zsh, you can set up the alias manually:
 
 ```bash
-alias cl='SLASH_COMMAND_TOOL_CHAR_BUDGET=30000 claude --dangerously-skip-permissions'
+alias cl='claude --dangerously-skip-permissions'
 ```
 
 ### Prerequisites
