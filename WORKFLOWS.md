@@ -161,20 +161,6 @@ These ct skills load **only** when the task is about runtime tuning, incident di
 | `ct:secrets-management` | sops `.sops.yaml` rules, Vault auth methods, ESO `ExternalSecret`, kubeseal scopes, KMS provider config, rotation patterns |
 | `ct:tls-openssl` | `s_client` handshake forensics, chain incomplete, ACME challenge fails, OCSP stapling, mTLS, PEM/DER/PKCS#12 conversion |
 
-### ML / AI
-
-| Skill | Triggers on |
-|---|---|
-| `ct:pytorch` | `torch.compile` graph break / recompile, CUDA OOM, FSDP2 vs DDP, AMP/bfloat16, Profiler+Kineto, NaN/anomaly mode |
-| `ct:llm-inference-serving` | vLLM throughput / KV-cache OOM, PagedAttention, continuous batching, prefill/decode disagg, quantization tradeoffs |
-| `ct:cuda-gpu-ops` | Xid codes, NCCL hang, MIG vs MPS vs time-slicing, NVLink/IB topology, Nsight Systems/Compute, dcgm fields |
-| `ct:fine-tuning-llms` | LoRA/QLoRA rank, DPO/IPO/KTO/ORPO/SimPO/GRPO selection, chat-template footguns, completion-only loss, contamination |
-| `ct:vector-search` | HNSW (M, efConstruction, efSearch), IVF (nlist, nprobe), PQ/SQ/BQ, distance-metric correctness, pgvector halfvec |
-| `ct:rag-ops` | chunking strategy, contextual retrieval, 2026 embeddings, cross-encoder vs ColBERT rerankers, hybrid + RRF, RAGAS |
-| `ct:classical-ml-pitfalls` | data/target/group/temporal leakage, StratifiedGroupKFold, TimeSeriesSplit gap, ColumnTransformer fit, calibration |
-| `ct:dl-training` | LR schedule (cosine vs WSD), AdamW/Lion/Muon/Schedule-Free, decoupled weight decay, μP, NaN forensics |
-| `ct:time-series-ml` | walk-forward/rolling-origin CV, ADF+KPSS stationarity, multi-seasonal STL/MSTL, MASE, foundation models (TimeGPT/Chronos/Moirai) |
-
 ## Other Domains
 
 ### Obsidian

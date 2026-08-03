@@ -153,7 +153,7 @@ Create, modify, and measure skill performance with evals and variance analysis.
 | -------------- | ----- | ------------------------------------------------------------------------ |
 | skill-creator  | skill | Create new skills, modify existing ones, run evals, benchmark performance |
 
-### CT (47 skills, 7 agents)
+### CT (38 skills, 7 agents)
 
 Code quality, security, refactoring, triage, and deep operational guides for languages, infra, observability, and ML.
 
@@ -227,20 +227,6 @@ The CT skill set splits into two layers:
 | secrets-management  | skill | sops+age, KMS, Vault, Sealed Secrets, ESO, k8s native; rotation patterns, threat boundaries, leak detection |
 | tls-openssl         | skill | `s_client` handshake forensics, chain validation, ACME, OCSP stapling, mTLS, PEM/DER/PKCS#12 conversion  |
 
-#### Deep-operational: ML / AI (9)
-
-| Name                   | Type  | Description                                                                                              |
-| ---------------------- | ----- | -------------------------------------------------------------------------------------------------------- |
-| classical-ml-pitfalls  | skill | Leakage taxonomy, CV correctness (Stratified/Group/TimeSeriesSplit), Pipeline composition, calibration   |
-| cuda-gpu-ops           | skill | nvidia-smi/dcgm, NCCL tuning, MIG vs MPS, NVLink/IB, Nsight Systems/Compute, Xid codes                   |
-| dl-training            | skill | Init (Xavier/He/Fixup), AdamW/Lion/Muon, weight-decay correctness, cosine vs WSD, μP, NaN forensics      |
-| fine-tuning-llms       | skill | LoRA/QLoRA, DPO/IPO/KTO/ORPO/SimPO/GRPO, chat-template footguns, completion-only loss, contamination     |
-| llm-inference-serving  | skill | vLLM V1, SGLang RadixAttention, TensorRT-LLM, KV-cache math, continuous batching, quantization           |
-| pytorch                | skill | `torch.compile` diagnosis, FSDP2 vs DDP, AMP/bfloat16, DataLoader tuning, Profiler+Kineto, NaN forensics |
-| rag-ops                | skill | Chunking, contextual retrieval, 2026 embeddings, rerankers (cross-encoder/ColBERT), hybrid + RRF, RAGAS  |
-| time-series-ml         | skill | Walk-forward CV with gap, ADF+KPSS, multi-seasonal STL/MSTL, foundation models 2024-26, MASE             |
-| vector-search          | skill | HNSW (M/efConstruction/efSearch) and IVF (nlist/nprobe) tuning, PQ/SQ/BQ, distance-metric correctness    |
-
 #### Agents (7)
 
 | Name             | Type  | Description                                                                                              |
@@ -268,7 +254,7 @@ Persistent memory across sessions via SQLite + FTS5. Disables built-in auto-memo
 
 ## Global Skills
 
-**79 skills total** — 66 from plugins (see [Plugins](#plugins) above) and 13 from [skills.sh](https://skills.sh) + tools (below).
+**70 skills total** — 57 from plugins (see [Plugins](#plugins) above) and 13 from [skills.sh](https://skills.sh) + tools (below).
 
 ### Code Quality & Review (4 skills)
 
