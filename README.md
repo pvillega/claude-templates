@@ -1,10 +1,11 @@
 # Claude Templates
 
+> [!NOTE]
+> **This project is no longer actively maintained.** It still works as a baseline for your own custom Claude Code setup: fork it and adapt it to your workflows.
+
 > **WARNING: This project is designed for use in sandboxed environments only.**
 
 A curated setup for Claude Code combining **plugins** (from the Claude marketplace) and **skills** (from [skills.sh](https://skills.sh)) with sandbox safety guards. Designed for YOLO mode (`--dangerously-skip-permissions`).
-
-**NOTE:** This may be updated at any time as I tweak things to fit my own workflows, so I recommend you to fork it and adapt it to your own usage patterns.
 
 ## Quick Start
 
