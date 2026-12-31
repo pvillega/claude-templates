@@ -274,7 +274,6 @@ The `ct` plugin ships `Stop` and `Notification` hooks that POST to [ntfy.sh](htt
 - **[templates/CLAUDE.md](templates/CLAUDE.md)** - Template project instructions
 - **[templates/statusline.sh](templates/statusline.sh)** - Custom status line (folder, branch, model, context, rate limits, agent/worktree)
 - **[sandbox-settings.json](sandbox-settings.json)** - Sandbox security configuration
-- **[mise.toml.example](mise.toml.example)** - Environment variable template for API keys
 
 ## Acknowledgements
 

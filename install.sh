@@ -647,14 +647,7 @@ prepare_env_instructions() {
     echo "Preparing environment variable configuration..."
 
     ENV_VAR_INSTRUCTIONS="ENVIRONMENT VARIABLES:
-A mise.toml.example file is provided in the repository.
-Copy it and fill in your API keys:
-
-  cp mise.toml.example mise.toml
-  # Edit mise.toml with your actual API keys
-  mise trust
-
-Alternatively, add these to your shell configuration (~/.bashrc or ~/.zshrc):
+Add these to your shell configuration (~/.bashrc or ~/.zshrc):
 
   export TAVILY_API_KEY=\"your-api-key-here\"
 
